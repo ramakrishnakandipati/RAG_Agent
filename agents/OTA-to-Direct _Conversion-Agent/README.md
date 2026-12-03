@@ -12,7 +12,7 @@ An end-to-end, locally runnable agent that turns OTA reservations (Expedia, Book
 
 > All data is synthetic. Numbers describe how the pipeline behaves on that generator (seed 42, 20 000 bookings), not a real property. Math, schemas and limitations: [ARCHITECTURE_AND_DATA_FLOW.md](ARCHITECTURE_AND_DATA_FLOW.md).
 
-**Contents:** [Architecture](#architecture) · [Setup & run](#setup) · [Step-by-step approach](#step-by-step-approach-with-flow) · [Metrics per stage](#metrics-per-stage) · [Performance metrics](#performance-metrics) · [Five end-to-end flows](#five-end-to-end-flows) · [Streamlit story](#the-streamlit-end-to-end-story) · [Results & caveats](#results--caveats) · [API](#rest-api-flask) · [Layout](#layout)
+**Contents:** [Architecture](#architecture) · [Setup & run](#setup) · [Step-by-step approach](#step-by-step-approach-with-flow) · [Metrics per stage](#metrics-per-stage) · [Performance metrics](#performance-metrics) · [Five end-to-end flows](#five-end-to-end-flows) · [Agent Chat](#agent-chat-tab) · [Streamlit story](#the-streamlit-end-to-end-story) · [Results & caveats](#results--caveats) · [API](#rest-api-flask) · [Layout](#layout)
 
 ## Architecture
 
@@ -64,7 +64,7 @@ python evaluation/diagram_generator.py          # 3 diagrams
 python evaluation/vlm_chart_auditor.py          # outputs/evaluation/vlm_visual_audit.json
 python -m web_flask.app                         # http://127.0.0.1:5055   (REST + UI)
 python -m streamlit run ui_streamlit/dashboard.py --server.port 8511
-python -m pytest -q                             # 40 tests, LLM forced offline
+python -m pytest -q                             # 45 tests, LLM forced offline
 ```
 
 ---
@@ -79,6 +79,31 @@ The Streamlit app has an **Agent Chat** tab: type a request, confirm, watch the 
 
 The local LLM only reads the request (keyword matching if it is down). Booking and run IDs are taken from your text,
 status replies are built from the run state, and offers, guardrails and holdout stay in the graph. See `agent/chat.py`.
+
+#### Chat flow A: parity breach, then ask what happened
+
+| You type | Agent does |
+|---|---|
+| `Run the parity breach flow` | Shows booking `B0000046` (OTA $144.47, direct $130.02) and waits for **Confirm run** |
+| *(confirm)* | **R1** blocks, 2 retries, `NO_OFFER`, dispatch `no_action`, 20/20 gates |
+| `What happened to it?` | Reads the decision log for that run: `NO_OFFER` (downgraded), message sent: no. Nothing is re-run |
+
+![chat flow A](presentation/assets/chat_parity_2.png)
+
+#### Chat flow B: happy path, then re-run on-property
+
+| You type | Agent does |
+|---|---|
+| `Run the happy path flow` | Shows booking `B0000042`, pre-arrival, and waits for confirmation |
+| *(confirm)* | `CUG_ROOM_UPGRADE` approved, **sent** via email, 12/12 gates |
+| `run it again on-property` | Same booking, new window; asks to confirm again |
+| *(confirm)* | `WIFI_PREMIUM` approved, **sent** via wifi_portal, 12/12 gates |
+
+![chat flow B](presentation/assets/chat_followup_2.png)
+
+Captured with the live LLM, so offers and run IDs differ on a new run. Re-capture with `python presentation/capture_chat.py`.
+
+---
 
 ## Step-by-step approach with flow
 
@@ -214,7 +239,7 @@ The GPU is **slower** here: the data is too small to amortise transfer/launch ov
 | Item | Value |
 |---|---|
 | Full `verify_e2e.py` run | ≈ 4 min (train+gates 6.5 s, replay 0.9 s, diagrams 0.5 s, VLM audit 24 s, pytest 6 s, screenshots ≈ 175 s) |
-| Tests | 40 passed (data gates, 6 node validators, guardrails, graph, LLM retry/fallback, 5 flows) |
+| Tests | 45 passed (data gates, 6 node validators, guardrails, graph, LLM retry/fallback, 5 flows, agent chat) |
 | VLM chart audit (live `qwen3-vl-30b-a3b-instruct`) | 6 charts, mean quality 9.0/10. Treat as advisory: it scored two diagrams 9 before manual review found overlapping text, which was then fixed |
 
 ---
@@ -307,10 +332,11 @@ The same flows run in the Flask simulator (buttons under *End-to-end sample flow
 
 ## Presentation deck
 
-`presentation/OTA_to_Direct_Agent_Deck.pptx` (31 slides): executive summary, architecture and the 10-step approach, one slide per agent stage (what it does, gate, metrics, Streamlit panel), overall and per-stage metrics (gates, calibration, uplift ranking, node latency, CPU vs GPU), the five end-to-end flows with Streamlit screenshots, caveats and next steps.
+`presentation/OTA_to_Direct_Agent_Deck.pptx` (34 slides): executive summary, architecture and the 10-step approach, one slide per agent stage (what it does, gate, metrics, Streamlit panel), overall and per-stage metrics (gates, calibration, uplift ranking, node latency, CPU vs GPU), the five end-to-end flows with Streamlit screenshots, the Agent Chat tab with two chat flows, caveats and next steps.
 
 ```powershell
 python presentation/capture_flows.py     # 2x Streamlit captures of the five flows (narrow viewport for legibility)
+python presentation/capture_chat.py      # the two Agent Chat flows
 python presentation/prepare_assets.py    # crops per-stage panels
 cd presentation; npm install; node build_deck.js   # reads outputs/* so every number is current
 ```
@@ -346,11 +372,11 @@ curl -s -X POST -H "Content-Type: application/json" -d @webhook.json localhost:5
 config/       settings.py (LLM discovery, CUDA), offer_catalog.yaml
 data/         synthetic_generator.py, schema_validator.py (Gate D1)
 models/       identity_resolution.py (D2), uplift_pipeline.py, train_and_evaluate.py (D3)
-agent/        state.py, validators.py, tools.py, policy_engine.py, llm_client.py, graph.py, scenarios.py
+agent/        chat.py, state.py, validators.py, tools.py, policy_engine.py, llm_client.py, graph.py, scenarios.py
 web_flask/    app.py, templates/{index,evaluation}.html, static/style.css
-ui_streamlit/ dashboard.py, flow_view.py
+ui_streamlit/ dashboard.py, flow_view.py, chat_view.py
 evaluation/   diagram_generator.py, offline_replay.py, vlm_chart_auditor.py, verify_e2e.py
-tests/        test_step_validators.py, test_guardrails_and_graph.py, test_scenarios.py
+tests/        test_step_validators.py, test_guardrails_and_graph.py, test_scenarios.py, test_chat.py
 outputs/      models/ validation/ evaluation/ metrics/ logs/ charts/ screenshots/ (+ e2e_flows/)
 ```
 

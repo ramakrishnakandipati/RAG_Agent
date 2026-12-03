@@ -118,7 +118,7 @@ section("Overview");
   kpi(s, 0.6, 1.4, 2.9, 1.6, "+" + (replay.incremental_lift * 100).toFixed(1) + " pts", `Lift vs ghost holdout (95% CI ${(replay.lift_ci95[0] * 100).toFixed(1)} to ${(replay.lift_ci95[1] * 100).toFixed(1)})`, C.accent4);
   kpi(s, 3.7, 1.4, 2.9, 1.6, usd(replay.net_revenue_delta_usd), `Net revenue delta, ${replay.roi_x}x ROI on incentives`, C.accent1);
   kpi(s, 6.8, 1.4, 2.9, 1.6, "3 / 3", "Gates pass: D1 ingestion, D2 identity, D3 models", C.accent5);
-  kpi(s, 9.9, 1.4, 2.85, 1.6, "40", "Tests pass; 12 gates per clean agent run", C.accent2);
+  kpi(s, 9.9, 1.4, 2.85, 1.6, "45", "Tests pass; 12 gates per clean agent run", C.accent2);
   label(s, "What was built", 0.6, 3.4, 6);
   bullets(s, ["Identity resolution links masked OTA guests to the CDP (recall " + pct(D2.recall) + ", false merges " + pct(D2.false_positive_merge_rate, 2) + ")",
     "CUDA XGBoost uplift and cancellation-risk models, blocked from promotion if quality gates fail",
@@ -278,7 +278,7 @@ divider("Metrics: overall and at every stage", "Gates, model quality, business r
     ["D3 cancellation", "ROC-AUC", cancel.roc_auc, ">= 0.72", PASS()],
     ["D3 cancellation", "Brier / ECE", `${cancel.brier} / ${cancel.ece_raw}`, "informational", TD("n/a")],
     ["Agent gates", "gate results per clean run", "12 of 12 PASS", "all pass", PASS()],
-    ["Tests", "automated tests", "40 passed", "all pass", PASS()],
+    ["Tests", "automated tests", "45 passed", "all pass", PASS()],
   ], 0.6, 1.4, 12.1, [2.1, 4.2, 2.9, 1.7, 1.2], 0.45);
 }
 {
@@ -391,6 +391,45 @@ flowSlide(5, "post-stay win-back",
   s.addText("Shows the three gates (PASS), measured lift, net revenue delta and ROI, then every chart with its VLM audit result.", { x: 6.85, y: 5.0, w: 5.9, h: 1.3, fontFace: "Calibri", fontSize: 14, color: C.text1, margin: 0, valign: "top", isTextBox: true });
   s.addText("Other tabs: Live Agent Flow (any booking row + scenario) and Data Explorer (bookings, holdout share, identity-method breakdown).", { x: 0.6, y: 6.55, w: 12.1, h: 0.4, fontFace: "Calibri", fontSize: 14, color: C.text1, margin: 0, isTextBox: true });
 }
+
+// ================================================================== agent chat
+section("Agent Chat in the Streamlit UI");
+{
+  const s = slide("Agent Chat: run the pipeline by dialog", "The chat tab is a front end to the same six-stage graph. The LLM only classifies the request; it cannot choose offers, override guardrails or change the holdout.");
+  [["1", "Ask", "Name a demo flow or a booking ID, or ask about a past run", C.accent1], ["2", "Confirm", "The agent shows the booking and waits; nothing runs until Confirm run", C.accent2],
+    ["3", "Watch", "The six stages report as they run", C.accent5], ["4", "Report", "A status reply built from the run state; follow-ups reuse the last booking", C.accent4]].forEach(([n, h, d, c], i) => {
+    const x = 0.6 + i * 3.07;
+    s.addShape(pres.ShapeType.roundRect, { x, y: 1.45, w: 2.9, h: 2.3, fill: { color: C.background2 }, line: { color: C.background2, width: 0 }, rectRadius: 0.08 });
+    s.addText(n + ". " + h, { x: x + 0.15, y: 1.6, w: 2.6, h: 0.5, fontFace: "Cambria", fontSize: 20, bold: true, color: c, margin: 0, isTextBox: true });
+    s.addText(d, { x: x + 0.15, y: 2.25, w: 2.6, h: 1.35, fontFace: "Calibri", fontSize: 15, color: C.text1, margin: 0, valign: "top", isTextBox: true });
+  });
+  label(s, "Things to type", 0.6, 4.15, 5.8);
+  bullets(s, ["Run the parity breach flow", "Process booking B0000123 for post-stay", "run it again on-property", "What happened to it?  /  Status of booking B0000123"], 0.6, 4.5, 5.8, 2.2, 15);
+  label(s, "What chat cannot do", 6.9, 4.15, 5.8, C.accent3);
+  bullets(s, ["Booking and run IDs come only from your text, never from the model", "Offers, guardrails and holdout are decided by the pipeline", "If the LLM is down, the request is read by keyword matching"], 6.9, 4.5, 5.85, 2.2, 15);
+}
+function chatSlide(title, shot, turns, takeaway, notes) {
+  const s = slide(title, notes);
+  img(s, shot, 0.6, 1.3, 6.3, 5.4, "Streamlit Agent Chat tab, captured with the live LLM");
+  label(s, "The dialog", 7.2, 1.3, 5.5);
+  turns.forEach(([said, got], i) => {
+    const y = 1.7 + i * 1.7;
+    s.addText("\u201C" + said + "\u201D", { x: 7.2, y, w: 5.55, h: 0.4, fontFace: "Cambria", fontSize: 17, bold: true, color: C.text2, margin: 0, isTextBox: true });
+    s.addText(got, { x: 7.2, y: y + 0.45, w: 5.55, h: 1.1, fontFace: "Calibri", fontSize: 14, color: C.text1, margin: 0, valign: "top", isTextBox: true });
+  });
+  label(s, "Takeaway", 7.2, 5.2, 5.5, C.accent4);
+  s.addText(takeaway, { x: 7.2, y: 5.55, w: 5.55, h: 1.15, fontFace: "Calibri", fontSize: 14, color: C.text1, margin: 0, valign: "top", isTextBox: true });
+}
+chatSlide("Chat flow A: parity breach, then ask what happened", "chat_parity_2.png",
+  [["Run the parity breach flow", "Shows booking B0000046 (OTA $144.47, direct $130.02) and asks to confirm. Result: R1 blocks, 2 retries, NO_OFFER, no_action, 20/20 gates."],
+    ["What happened to it?", "Looks up the same run in the decision log: NO_OFFER (downgraded), message sent: no. Nothing is re-run."]],
+  "A refusal is explainable from the chat: the reply names the blocking rule and the status lookup confirms nothing was sent.",
+  "The status turn needs no confirmation because it only reads logs.");
+chatSlide("Chat flow B: happy path, then re-run on-property", "chat_followup_2.png",
+  [["Run the happy path flow", "Booking B0000042, pre-arrival. Result: CUG_ROOM_UPGRADE, approved, sent via email, 12/12 gates."],
+    ["run it again on-property", "Reuses the booking, changes only the window and asks to confirm again. Result: WIFI_PREMIUM, sent via wifi_portal, 12/12 gates."]],
+  "A follow-up keeps its context: same guest, different window, different offer and channel. The LLM-picked offer can vary between runs.",
+  "Every run, including a re-run, needs its own confirmation.");
 
 // ================================================================== close
 section("Caveats and next steps");

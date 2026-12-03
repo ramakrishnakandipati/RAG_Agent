@@ -1,0 +1,17 @@
+{
+ "parity": [
+  "face\n\nRun the parity breach flow",
+  "smart_toy\n\nFlow 2. OTA rate-parity breach: B0000046, Lisa Miller via Agoda, 5 night(s) at ADR $144.47, window pre_arrival, OTA rate $144.47 / direct rate $130.02.\n\nConfirm to run the pipeline. It writes to the outbox and audit logs.",
+  "smart_toy\n\nRun d393f5316e9f completed for booking B0000046\n\nIdentity: fuzzy_name+phone4\nFinal offer: NO_OFFER\nGuardrails: approved after downgrade (blocked by R1_ota_rate_parity), retries 2\nDispatch: no_action\nStep gates: 20/20 passed\nStrategy LLM: live",
+  "face\n\nWhat happened to it?",
+  "smart_toy\n\nRun d393f5316e9f (2026-12-03T21:08:09 UTC) for booking B0000046\n\nWindow: pre_arrival\nFinal offer: NO_OFFER (downgraded)\nMessage sent: no\nStep gates: 20/20 passed\nStrategy LLM: live"
+ ],
+ "followup": [
+  "face\n\nRun the happy path flow",
+  "smart_toy\n\nFlow 1. Happy path - pre-arrival perk: B0000042, Mei Sharma via Expedia, 4 night(s) at ADR $163.92, window pre_arrival, OTA rate $163.92 / direct rate $163.92.\n\nConfirm to run the pipeline. It writes to the outbox and audit logs.",
+  "smart_toy\n\nRun f672231f7a48 completed for booking B0000042\n\nIdentity: fuzzy_name+phone4\nFinal offer: CUG_ROOM_UPGRADE\nGuardrails: approved, retries 0\nDispatch: sent via email\nStep gates: 12/12 passed\nStrategy LLM: live",
+  "face\n\nrun it again on-property",
+  "smart_toy\n\nBooking: B0000042, Mei Sharma via Expedia, 4 night(s) at ADR $163.92, window on_property, OTA rate $163.92 / direct rate $163.92.\n\nConfirm to run the pipeline. It writes to the outbox and audit logs.",
+  "smart_toy\ncheck\n\nPipeline finished\n\nRun 22f53c261c11 completed for booking B0000042\n\nIdentity: fuzzy_name+phone4\nFinal offer: WIFI_PREMIUM\nGuardrails: approved, retries 0\nDispatch: sent via wifi_portal\nStep gates: 12/12 passed\nStrategy LLM: live"
+ ]
+}
