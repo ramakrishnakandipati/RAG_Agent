@@ -69,6 +69,17 @@ python -m pytest -q                             # 40 tests, LLM forced offline
 
 ---
 
+### Agent Chat tab
+The Streamlit app has an **Agent Chat** tab: type a request, confirm, watch the six stages run, and get a status reply.
+
+- `Run the parity breach flow`
+- `Process booking B0000123 for post-stay`
+- `run it again on-property`
+- `What happened to run <run id>?` / `Status of booking B0000123`
+
+The local LLM only reads the request (keyword matching if it is down). Booking and run IDs are taken from your text,
+status replies are built from the run state, and offers, guardrails and holdout stay in the graph. See `agent/chat.py`.
+
 ## Step-by-step approach with flow
 
 ```mermaid

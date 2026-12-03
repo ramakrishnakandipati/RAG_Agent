@@ -196,9 +196,26 @@ def build_graph():
     return g.compile()
 
 
+def _initial_state(webhook: dict, run_id: str | None) -> dict:
+    return {"run_id": run_id or uuid.uuid4().hex[:12], "webhook": webhook, "rejected_offers": [], "guardrail_retries": 0, "gates": [], "trace": [], "error": None}
+
+
 def run_agent(webhook: dict, run_id: str | None = None) -> dict:
-    run_id = run_id or uuid.uuid4().hex[:12]
-    final = build_graph().invoke({"run_id": run_id, "webhook": webhook, "rejected_offers": [], "guardrail_retries": 0, "gates": [], "trace": [], "error": None},
-                                 {"recursion_limit": 40})
-    V.write_step_gates(run_id, final.get("gates", []))
+    state = _initial_state(webhook, run_id)
+    final = build_graph().invoke(state, {"recursion_limit": 40})
+    V.write_step_gates(state["run_id"], final.get("gates", []))
     return final
+
+
+def stream_agent(webhook: dict, run_id: str | None = None):
+    """Same run as run_agent, yielding ("node", name, update) after each node and finally ("final", None, state)."""
+    state = _initial_state(webhook, run_id)
+    final = state
+    for mode, chunk in build_graph().stream(state, {"recursion_limit": 40}, stream_mode=["updates", "values"]):
+        if mode == "values":
+            final = chunk
+        else:
+            for node, update in chunk.items():
+                yield "node", node, update or {}
+    V.write_step_gates(state["run_id"], final.get("gates", []))
+    yield "final", None, final

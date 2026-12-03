@@ -42,7 +42,7 @@ c1, c2, c3 = st.columns(3)
 c1.metric("LLM", "live" if ep["available"] else "offline fallback", ep["model"])
 c2.metric("Compute", hw["device_name"] or "CPU", f"CUDA {hw['cuda_version']}" if hw["cuda"] else "no CUDA")
 c3.metric("Models promoted", str((rj("models", "promotion.json", default={}) or {}).get("promoted")))
-t0, t1, t2, t3, t4 = st.tabs(["End-to-End Flows", "Live Agent Flow", "Data Explorer", "Guardrails", "ROI & Validation"])
+t0, t1, t2, t3, t4, t5 = st.tabs(["End-to-End Flows", "Live Agent Flow", "Data Explorer", "Guardrails", "ROI & Validation", "Agent Chat"])
 
 # ------------------------------------------------------------------ tab 0: curated end-to-end flows
 with t0:
@@ -159,3 +159,8 @@ with t4:
         for col, p in zip(cc, imgs[i:i + 2]): col.image(str(p), caption=p.name)
     vl = rj("evaluation", "vlm_visual_audit.json")
     if vl: st.subheader("VLM visual audit"); st.dataframe(pd.DataFrame(vl["audits"])[["file", "mode", "quality_score", "issues", "summary"]], use_container_width=True)
+
+# ------------------------------------------------------------------ tab 5: chat
+with t5:
+    from ui_streamlit.chat_view import render_chat
+    render_chat()
