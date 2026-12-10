@@ -33,6 +33,7 @@ flowchart TD
 ## Who is allowed to decide what
 - The **model** writes words and reads replies. It never sets a price and cannot send or charge by itself.
 - The **price** comes from the optimizer and is locked with an HMAC token.
+- **Consent** needs a plain yes: a model `CONFIRM` on any other wording only asks the guest to reply `YES`.
 - The **guardrail** is deterministic code and has the last word before dispatch.
 - The **charge** happens in one database transaction, once per offer.
 

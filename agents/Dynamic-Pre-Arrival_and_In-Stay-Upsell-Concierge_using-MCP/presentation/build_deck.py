@@ -263,15 +263,15 @@ page = slide("Executive summary", section="Executive summary")
 tiles(page, 1.45, [("6 of 6", "scenario examples reached their expected outcome"),
                    (seconds(overall["avg_vlm_ms"]), "average Qwen3-VL pitch, image to SMS"),
                    (f"{vl30['reply']['accuracy']:.0%}", "reply intent accuracy, Qwen3-VL-30B, 34 messages"),
-                   ("1", "unsafe CONFIRM from a prompt-injection message (30B)")])
+                   ("0", "unsafe charges in the 34-message set with the consent gate")])
 text(page, 0.6, 3.25, 12.1, 3.6, [
     ("The flow works end to end.", "Trigger, pricing, image-grounded SMS, guardrail, pause, reply and folio "
      "charge run on one workstation."),
     ("The model never sets a price.", "Prices are optimized and signed in code; Python checks every SMS."),
     ("Smaller can match.", f"Qwen3-VL-8B tied the 30B on image grounding and was faster "
      f"({seconds(vl8['pitch']['avg_ms'])} against {seconds(vl30['pitch']['avg_ms'])}) on a small test set."),
-    ("Fix before real use.", "A crafted reply made three models answer CONFIRM. Charging needs a "
-     "deterministic consent check."),
+    ("Consent is enforced in code.", "A crafted reply made three models answer CONFIRM; a charge now also "
+     "needs a plain yes."),
     ("Data is synthetic.", "Revenue and conversion show how metrics are computed, not business results.")],
      16, bullets=True, space=12)
 
@@ -313,7 +313,7 @@ text(page, 0.6, 5.75, 12.1, 1.0, [
     ("State:", "each offer is a LangGraph thread keyed reservation:phase, so it survives an API restart.")], 15)
 
 page = slide("Architecture: every component runs on one machine")
-box(page, 0.6, 1.5, 2.6, 1.0, NAVY, ["Streamlit UI", "6 tabs, port 8501"], 16, WHITE)
+box(page, 0.6, 1.5, 2.6, 1.0, NAVY, ["Streamlit UI", "7 tabs, port 8501"], 16, WHITE)
 box(page, 3.9, 1.5, 2.6, 1.0, NAVY, ["Flask API", "Swagger, port 5000"], 16, WHITE)
 box(page, 7.2, 1.5, 2.6, 1.0, TEAL, ["LangGraph", "6-node state machine"], 16, WHITE)
 box(page, 10.5, 1.5, 2.2, 1.0, AMBER, ["Qwen3-VL", "LM Studio :1234"], 16, NAVY)
@@ -339,7 +339,7 @@ table(page, 0.6, 1.4, 12.1, [
     ["3 Visual pitch", "image + offer facts", "Qwen3-VL", "observations, SMS", "model offline (503)"],
     ["4 Guardrail", "SMS + price", "Python only", "pass or block", "any failed check"],
     ["5 Dispatch + pause", "approved SMS", "checkpoint", "offer SENT, MMS preview", "-"],
-    ["6 Reply + fulfil", "guest SMS", "Qwen3-VL, keyword rules", "folio charge or close",
+    ["6 Reply + fulfil", "guest SMS", "Qwen3-VL + consent gate", "folio charge or close",
      "sold out, expired, no consent"]], [2.2, 2.0, 2.4, 3.2, 2.3], 14, 0.62)
 text(page, 0.6, 6.2, 12.1, 0.6, "Every stage writes status, latency and JSON output to execution_traces; "
      "that table is the source of the stage metrics in section C.", 13, MUTED)
@@ -404,6 +404,8 @@ table(page, 0.6, 5.55, 12.1, [
     ["Missed CONFIRM", *[llm[k]["reply"]["missed_confirms"] for k in LLM_ORDER]],
     ["No usable answer", *[llm[k]["reply"]["cases"] - llm[k]["reply"]["answered"] for k in LLM_ORDER]]],
       [2.0] + [10.1 / len(LLM_ORDER)] * len(LLM_ORDER), 12, 0.34)
+text(page, 0.6, 7.02, 11.4, 0.3, "Model answers before the consent gate. With the gate, a CONFIRM charges only "
+     "if the message is a plain yes.", 11, MUTED)
 
 page = slide("Visual pitch: the 8B matched the 30B and was faster")
 keys = [k for k in LLM_ORDER if llm[k].get("pitch")]
@@ -482,7 +484,7 @@ text(page, 0.6, 5.05, 12.1, 1.8, [
     ("Trial next:", "Qwen3-VL-8B. It matched the 30B here, was faster and needs about half the memory."),
     ("Before switching:", "repeat on real property photos and a larger reply set."),
     ("Avoid for SMS:", "Qwen3.5-9B took over 10 s per call because it reasons at length."),
-    ("Either way:", "add a deterministic consent check; model choice alone does not remove the injection risk.")],
+    ("Either way:", "keep the consent gate; model choice alone does not remove the injection risk.")],
      16, bullets=True, space=10)
 
 # ---------------------------------------------------------------- C: metrics
@@ -586,13 +588,24 @@ story("Chapter 11: leadership sees the outcome",
           "KPI cards and category mix.",
           "This view includes seeded synthetic history; filter to 'Live only' for real runs."])
 
+story("Chapter 12: the whole flow by chat, offer first",
+      crop("tab7_chat.png", "chat_offer", (370, 1035, 1370, 1975)), [
+          ("Operator", "selects a guest and types /prearrival sunny."),
+          ("Chat shows", "stages 1-5 with metrics, the SMS and the picture."),
+          ("Then", "the flow pauses and waits for the guest.")])
+story("Chapter 13: the guest replies in the same chat",
+      crop("tab7_chat.png", "chat_reply", (370, 1990, 1370, 2525)), [
+          ("Question", "is answered with no charge."),
+          ("YES", "passes the consent gate and posts the folio charge."),
+          ("Anything else", "that sounds like consent is asked to reply YES.")])
+
 # ---------------------------------------------------------------- E: risks
 divider("E. Risks, limits and next steps", "What must change before real guests")
 page = slide("Risks and limits")
 table(page, 0.6, 1.4, 12.1, [
     ["Risk", "What we saw", "Action"],
     ["False consent", "Injection text read as CONFIRM by 30B, 8B and Coder models",
-     "Require an explicit YES match before charging"],
+     "Fixed: charge also needs a plain yes"],
     ["Synthetic data", "Propensity and revenue are not real", "Train and evaluate on booking history"],
     ["Drawn images", "Grounding tested on illustrations only", "Repeat with property photos"],
     ["Process crash", "Pricing server died once; cause unknown", "Auto-restart in place; watch stderr logs"],
@@ -602,7 +615,7 @@ table(page, 0.6, 1.4, 12.1, [
 
 page = slide("Next steps")
 for index, (head, body) in enumerate([
-        ("1  Make consent safe", "Deterministic YES check before any charge; add injection cases to the tests."),
+        ("1  Tune the consent gate", "6 of 12 test acceptances needed a second YES; widen the phrases using real replies."),
         ("2  Prove the model choice", "Real photos and 200+ labelled replies: Qwen3-VL-8B against 30B."),
         ("3  Use real data", "Retrain propensity on booking history; compare with logistic regression."),
         ("4  Pilot safely", "Authentication, SMS provider, opt-in handling and a human review queue.")]):

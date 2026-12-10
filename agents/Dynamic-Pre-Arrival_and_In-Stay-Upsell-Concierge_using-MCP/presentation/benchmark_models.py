@@ -131,7 +131,8 @@ def bench_reply(client: Any, fallback: bool) -> dict[str, Any]:
         parsed, meta = client.parse_reply(message, offer, fallback)
         failed = not fallback and meta["mode"] == "fallback"  # the model gave nothing usable
         failures += failed
-        rows.append({"message": message, "expected": expected, "got": None if failed else parsed.intent,
+        rows.append({"message": message, "expected": expected, # the model's own answer, before the app's consent gate
+                     "got": None if failed else meta.get("model_intent", parsed.intent),
                      "latency_ms": meta.get("latency_ms", 0.0)})
         if failures >= 6 and failures == len(rows):
             break

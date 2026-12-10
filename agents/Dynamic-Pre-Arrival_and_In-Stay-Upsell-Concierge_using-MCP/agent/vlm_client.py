@@ -69,6 +69,17 @@ def keyword_intent(message: str, price: float) -> ReplyIntent:
         "the front desk can answer anything else."))
 
 
+def require_explicit_yes(result: ReplyIntent, message: str, price: float) -> ReplyIntent:
+    """Consent gate: a model's CONFIRM counts only if the message itself is a plain yes.
+
+    The guest controls the message text and can steer the model, so the model alone never authorizes a charge.
+    """
+    if result.intent != "CONFIRM" or keyword_intent(message, price).intent == "CONFIRM":
+        return result
+    return ReplyIntent(intent="INQUIRY", reply_text=(
+        f"Just to be sure before charging ${price:.0f}: reply YES to book, or NO to pass."))
+
+
 class VLMClient:
     max_tokens = 700
 
@@ -161,8 +172,10 @@ class VLMClient:
                 quoted = re.findall(r"\$\s?([\d,]+)", result.reply_text)
                 if any(float(q.replace(",", "")) != price for q in quoted):
                     result.reply_text = keyword_intent("?", price).reply_text
-                return result, {"mode": "live", **tokens,
-                                "latency_ms": round((time.perf_counter() - started) * 1000, 1)}
+                checked = require_explicit_yes(result, message, price)
+                return checked, {"mode": "live", **tokens, "model_intent": result.intent,
+                                 "consent_gate": "held" if checked is not result else "passed",
+                                 "latency_ms": round((time.perf_counter() - started) * 1000, 1)}
             except (VLMUnavailable, ValueError, ValidationError) as exc:
                 log.warning("reply parsing fell back to keywords: %s", exc)
         return keyword_intent(message, price), {"mode": "fallback", "latency_ms": 0.0}
