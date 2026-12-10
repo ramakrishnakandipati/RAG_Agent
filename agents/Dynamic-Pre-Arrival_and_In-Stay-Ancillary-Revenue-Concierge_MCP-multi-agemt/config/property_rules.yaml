@@ -1,0 +1,109 @@
+property:
+  name: Azure Cove Resort
+  host_name: Ava
+
+guardrails:
+  fatigue_cap: 2              # max proactive messages per stay
+  quiet_start_hour: 21        # no proactive messages from 21:00 ...
+  quiet_end_hour: 8           # ... until 08:00 property local time
+  release_time: "08:05"       # when deferred messages go out
+  inventory_buffer_pct: 0.10  # held back for walk-in VIPs
+  max_discount: 0.25
+  min_gross_margin_floor: 0.40
+  max_counter_rounds: 2
+
+negotiation:
+  # false: an unambiguous counter-offer at or above the floor is treated as consent to buy.
+  # true:  the guest must also reply YES before anything is charged.
+  require_explicit_confirmation: false
+
+# Perks already included free, so they are never pitched as paid items.
+perks:
+  loyalty_tier:
+    Silver: []
+    Gold: [late_checkout_4pm]
+    Platinum: [late_checkout_4pm, breakfast_buffet]
+    Diamond: [late_checkout_4pm, breakfast_buffet]
+  rate_code:
+    BAR: []
+    BB_INCL: [breakfast_buffet]
+    EXEC_CLUB: [breakfast_buffet, late_checkout_4pm]
+
+inventory:   # total capacity and currently unsold units
+  ocean_suite:  {total: 20, available: 6}
+  spa_couples:  {total: 8,  available: 4}
+  chef_table:   {total: 10, available: 3}
+  pool_cabana:  {total: 12, available: 5}
+  late_checkout: {total: 30, available: 18}
+
+offers:
+  ocean_suite_upgrade:
+    name: Ocean Suite Upgrade
+    list_price: 70
+    unit_cost: 22
+    resource: ocean_suite
+    image: assets/rooms/ocean_suite.png
+    perks_text: [Oceanfront balcony, Private plunge pool, King bed with sea view]
+  couples_spa_package:
+    name: Couples Spa Ritual
+    list_price: 105
+    unit_cost: 35
+    resource: spa_couples
+    image: assets/spa/couples_spa.png
+    perks_text: [Side-by-side massage, Heated hydrotherapy pool, Indoor relaxation lounge]
+  chef_tasting_dinner:
+    name: "Chef's Tasting Dinner"
+    list_price: 120
+    unit_cost: 52
+    resource: chef_table
+    image: assets/dining/chef_tasting.png
+    perks_text: [Seven-course seasonal menu, Chef's table seating, Wine pairing]
+  late_checkout_4pm:
+    name: 4 PM Late Checkout
+    list_price: 45
+    unit_cost: 10
+    resource: late_checkout
+    image: assets/rooms/late_checkout.png
+    perks_text: [Keep your room until 4 PM, Unhurried departure]
+  breakfast_buffet:
+    name: Breakfast Buffet
+    list_price: 35
+    unit_cost: 14
+    resource: null
+    image: assets/dining/breakfast.png
+    perks_text: [Made-to-order eggs, Tropical fruit bar]
+  pool_cabana:
+    name: Private Pool Cabana
+    list_price: 90
+    unit_cost: 25
+    resource: pool_cabana
+    image: assets/cabana/pool_cabana.png
+    perks_text: [Shaded private cabana, Dedicated attendant, Chilled towels]
+
+bundles:
+  rain_retreat:
+    name: Rainy-Day Ocean Retreat
+    components: [couples_spa_package, ocean_suite_upgrade]
+    phases: [pre_arrival]
+    weather: [rain, heavy_rain]
+  poolside_escape:
+    name: Poolside Escape
+    components: [pool_cabana, couples_spa_package]
+    phases: [pre_arrival]
+    weather: [sunny, cloudy]
+  chefs_evening:
+    name: Chef's Evening
+    components: [chef_tasting_dinner, late_checkout_4pm, breakfast_buffet]
+    phases: [in_stay]
+    weather: [sunny, cloudy, rain, heavy_rain]
+  spa_afternoon:
+    name: Spa Afternoon
+    components: [couples_spa_package]
+    phases: [in_stay]
+    weather: [rain, heavy_rain]
+  cabana_day:
+    name: Cabana Day
+    components: [pool_cabana]
+    phases: [in_stay]
+    weather: [sunny, cloudy]
+    latest_hour: 17

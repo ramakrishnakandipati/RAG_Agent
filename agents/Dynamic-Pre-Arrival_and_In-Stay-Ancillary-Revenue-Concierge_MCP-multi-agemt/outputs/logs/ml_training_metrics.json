@@ -1,0 +1,30 @@
+{
+  "rows": 5000,
+  "trained_at": "2026-12-10T22:29:39.797485+00:00",
+  "models": {
+    "ocean_suite_upgrade": {
+      "roc_auc": 0.7071,
+      "log_loss": 0.5504,
+      "positive_rate": 0.324,
+      "device": "cuda:0"
+    },
+    "couples_spa_package": {
+      "roc_auc": 0.7344,
+      "log_loss": 0.5656,
+      "positive_rate": 0.3556,
+      "device": "cuda:0"
+    },
+    "chef_tasting_dinner": {
+      "roc_auc": 0.7197,
+      "log_loss": 0.597,
+      "positive_rate": 0.391,
+      "device": "cuda:0"
+    },
+    "late_checkout_4pm": {
+      "roc_auc": 0.708,
+      "log_loss": 0.6197,
+      "positive_rate": 0.4596,
+      "device": "cuda:0"
+    }
+  }
+}
