@@ -1,0 +1,828 @@
+{
+  "generated_at": "2026-12-10T18:02:55",
+  "engine": "qwen3-vl-30b-a3b-instruct",
+  "flows": {
+    "pre_arrival": {
+      "title": "Flow A \u00b7 Pre-arrival pivot and negotiation",
+      "description": "Forecast turns wet, an indoor bundle is priced and pitched, the guest negotiates."
+    },
+    "in_stay": {
+      "title": "Flow B \u00b7 In-stay offer with perk deduplication and quiet hours",
+      "description": "Included perks are stripped, the message waits for 08:05, then the guest books."
+    },
+    "guardrail": {
+      "title": "Flow C \u00b7 Guardrail stops",
+      "description": "The system decides not to message the guest."
+    }
+  },
+  "examples": [
+    {
+      "id": "A1",
+      "flow": "pre_arrival",
+      "title": "Counter-offer above the floor",
+      "reservation_id": "RES-1001",
+      "guest": "Maya Chen",
+      "expected": "ACCEPTED",
+      "outcome": "ACCEPTED",
+      "passed": true,
+      "stages": [
+        {
+          "stage": "1. Context & propensity",
+          "node": "context_node",
+          "latency_ms": 2918.6,
+          "mcp_calls": 2,
+          "mcp_ms": 32.4,
+          "llm_calls": 1,
+          "llm_ms": 2885.6,
+          "tokens": 117,
+          "guardrail_events": [],
+          "result": "favours indoor; top propensity couples_spa_package 86%"
+        },
+        {
+          "stage": "2. Merchandising & pitch",
+          "node": "merchandising_node",
+          "latency_ms": 4198.5,
+          "mcp_calls": 4,
+          "mcp_ms": 40.9,
+          "llm_calls": 1,
+          "llm_ms": 4107.8,
+          "tokens": 1162,
+          "guardrail_events": [
+            "BUFFER_HOLDBACK",
+            "BUFFER_HOLDBACK",
+            "BUFFER_HOLDBACK"
+          ],
+          "result": "$140 (20% off $175), floor $95, P(accept) 70%"
+        },
+        {
+          "stage": "3. Policy gateway",
+          "node": "gateway_node",
+          "latency_ms": 0.0,
+          "mcp_calls": 0,
+          "mcp_ms": 0,
+          "llm_calls": 0,
+          "llm_ms": 0,
+          "tokens": 0,
+          "guardrail_events": [],
+          "result": "ALLOWED"
+        },
+        {
+          "stage": "5. Negotiation & fulfilment",
+          "node": "negotiation_node",
+          "latency_ms": 2449.1,
+          "mcp_calls": 3,
+          "mcp_ms": 15.4,
+          "llm_calls": 1,
+          "llm_ms": 2432.9,
+          "tokens": 103,
+          "guardrail_events": [],
+          "result": "COUNTER_OFFER -> ACCEPTED, charged $115"
+        }
+      ],
+      "messages": [
+        {
+          "role": "concierge",
+          "text": "Hi Maya, enjoy a couples spa ritual with side-by-side massage & heated hydrotherapy pool, plus an ocean suite upgrade with private plunge pool & sea view. All for $140. Reply YES to book.",
+          "status": "SENT",
+          "local_time": "14:00"
+        },
+        {
+          "role": "guest",
+          "text": "Can we do $115?",
+          "status": "RECEIVED",
+          "local_time": "14:00"
+        },
+        {
+          "role": "concierge",
+          "text": "Done! Couples Spa Ritual + Ocean Suite Upgrade is booked and $115 has been added to your folio.",
+          "status": "ACCEPTED",
+          "local_time": "14:00"
+        }
+      ],
+      "metrics": {
+        "total_ms": 9574.0,
+        "stages": 4,
+        "mcp_calls": 9,
+        "llm_calls": 3,
+        "llm_ms": 9426.3,
+        "tokens": 1382,
+        "guardrail_events": 3,
+        "offer_delivered": true,
+        "accepted": true,
+        "revenue": 115.0,
+        "margin": 58.0,
+        "discount_given": 60.0
+      }
+    },
+    {
+      "id": "A2",
+      "flow": "pre_arrival",
+      "title": "Low offer, counter, then yes",
+      "reservation_id": "RES-1004",
+      "guest": "Priya Nair",
+      "expected": "ACCEPTED",
+      "outcome": "ACCEPTED",
+      "passed": true,
+      "stages": [
+        {
+          "stage": "1. Context & propensity",
+          "node": "context_node",
+          "latency_ms": 3119.4,
+          "mcp_calls": 2,
+          "mcp_ms": 40.9,
+          "llm_calls": 1,
+          "llm_ms": 3077.9,
+          "tokens": 135,
+          "guardrail_events": [],
+          "result": "favours indoor; top propensity couples_spa_package 87%"
+        },
+        {
+          "stage": "2. Merchandising & pitch",
+          "node": "merchandising_node",
+          "latency_ms": 3890.9,
+          "mcp_calls": 4,
+          "mcp_ms": 37.7,
+          "llm_calls": 1,
+          "llm_ms": 3804.2,
+          "tokens": 1160,
+          "guardrail_events": [
+            "BUFFER_HOLDBACK",
+            "BUFFER_HOLDBACK",
+            "BUFFER_HOLDBACK"
+          ],
+          "result": "$140 (20% off $175), floor $95, P(accept) 75%"
+        },
+        {
+          "stage": "3. Policy gateway",
+          "node": "gateway_node",
+          "latency_ms": 0.0,
+          "mcp_calls": 0,
+          "mcp_ms": 0,
+          "llm_calls": 0,
+          "llm_ms": 0,
+          "tokens": 0,
+          "guardrail_events": [],
+          "result": "ALLOWED"
+        },
+        {
+          "stage": "5. Negotiation & fulfilment",
+          "node": "negotiation_node",
+          "latency_ms": 4675.0,
+          "mcp_calls": 0,
+          "mcp_ms": 0,
+          "llm_calls": 1,
+          "llm_ms": 2619.1,
+          "tokens": 107,
+          "guardrail_events": [
+            "COUNTER_BELOW_FLOOR"
+          ],
+          "result": "COUNTER_OFFER -> NEGOTIATING"
+        },
+        {
+          "stage": "5. Negotiation & fulfilment",
+          "node": "negotiation_node",
+          "latency_ms": 2432.6,
+          "mcp_calls": 3,
+          "mcp_ms": 15.8,
+          "llm_calls": 1,
+          "llm_ms": 2416.2,
+          "tokens": 97,
+          "guardrail_events": [],
+          "result": "ACCEPT -> ACCEPTED, charged $115"
+        }
+      ],
+      "messages": [
+        {
+          "role": "concierge",
+          "text": "Hi Priya, enjoy a Couples Spa Ritual & Ocean Suite Upgrade for $140. Reply YES to book.",
+          "status": "SENT",
+          "local_time": "10:30"
+        },
+        {
+          "role": "guest",
+          "text": "Would you take $85 for the spa + upgrade?",
+          "status": "RECEIVED",
+          "local_time": "10:30"
+        },
+        {
+          "role": "concierge",
+          "text": "I can't do $85, but I can offer $115. Reply YES to book it.",
+          "status": "NEGOTIATING",
+          "local_time": "10:30"
+        },
+        {
+          "role": "guest",
+          "text": "Yes please",
+          "status": "RECEIVED",
+          "local_time": "10:30"
+        },
+        {
+          "role": "concierge",
+          "text": "Done! Couples Spa Ritual + Ocean Suite Upgrade is booked and $115 has been added to your folio.",
+          "status": "ACCEPTED",
+          "local_time": "10:30"
+        }
+      ],
+      "metrics": {
+        "total_ms": 14129.4,
+        "stages": 5,
+        "mcp_calls": 9,
+        "llm_calls": 4,
+        "llm_ms": 11917.4,
+        "tokens": 1499,
+        "guardrail_events": 4,
+        "offer_delivered": true,
+        "accepted": true,
+        "revenue": 115.0,
+        "margin": 58.0,
+        "discount_given": 60.0
+      }
+    },
+    {
+      "id": "B1",
+      "flow": "in_stay",
+      "title": "Platinum guest at 22:15",
+      "reservation_id": "RES-1002",
+      "guest": "Daniel Okafor",
+      "expected": "ACCEPTED",
+      "outcome": "ACCEPTED",
+      "passed": true,
+      "stages": [
+        {
+          "stage": "1. Context & propensity",
+          "node": "context_node",
+          "latency_ms": 3073.3,
+          "mcp_calls": 2,
+          "mcp_ms": 34.3,
+          "llm_calls": 1,
+          "llm_ms": 3038.4,
+          "tokens": 115,
+          "guardrail_events": [],
+          "result": "favours outdoor; top propensity chef_tasting_dinner 88%"
+        },
+        {
+          "stage": "2. Merchandising & pitch",
+          "node": "merchandising_node",
+          "latency_ms": 4996.5,
+          "mcp_calls": 3,
+          "mcp_ms": 27.3,
+          "llm_calls": 1,
+          "llm_ms": 4945.0,
+          "tokens": 817,
+          "guardrail_events": [
+            "PERK_DEDUPLICATED",
+            "PERK_DEDUPLICATED",
+            "BUFFER_HOLDBACK"
+          ],
+          "result": "$96 (20% off $120), floor $87, P(accept) 88%; 2 perk(s) stripped"
+        },
+        {
+          "stage": "3. Policy gateway",
+          "node": "gateway_node",
+          "latency_ms": 0.5,
+          "mcp_calls": 0,
+          "mcp_ms": 0,
+          "llm_calls": 0,
+          "llm_ms": 0,
+          "tokens": 0,
+          "guardrail_events": [
+            "QUIET_HOURS_DEFERRED"
+          ],
+          "result": "QUIET_HOURS_DEFERRED"
+        },
+        {
+          "stage": "4. Quiet-hours release",
+          "node": "quiet_hours_release",
+          "latency_ms": 1.5,
+          "mcp_calls": 0,
+          "mcp_ms": 0,
+          "llm_calls": 0,
+          "llm_ms": 0,
+          "tokens": 0,
+          "guardrail_events": [],
+          "result": "SENT at 08:05"
+        },
+        {
+          "stage": "5. Negotiation & fulfilment",
+          "node": "negotiation_node",
+          "latency_ms": 2358.2,
+          "mcp_calls": 2,
+          "mcp_ms": 11.9,
+          "llm_calls": 1,
+          "llm_ms": 2343.6,
+          "tokens": 85,
+          "guardrail_events": [],
+          "result": "ACCEPT -> ACCEPTED, charged $96"
+        }
+      ],
+      "messages": [
+        {
+          "role": "concierge",
+          "text": "Dear Daniel, enjoy a luxurious Chef's Tasting Dinner at Azure Cove Resort with a seven-course seasonal menu, chef's table seating, and wine pairing. For $96, reply YES to reserve your spot.",
+          "status": "SENT",
+          "local_time": "22:15"
+        },
+        {
+          "role": "guest",
+          "text": "YES",
+          "status": "RECEIVED",
+          "local_time": "08:05"
+        },
+        {
+          "role": "concierge",
+          "text": "Done! Chef's Tasting Dinner is booked and $96 has been added to your folio.",
+          "status": "ACCEPTED",
+          "local_time": "08:05"
+        }
+      ],
+      "metrics": {
+        "total_ms": 10437.0,
+        "stages": 5,
+        "mcp_calls": 7,
+        "llm_calls": 3,
+        "llm_ms": 10327.0,
+        "tokens": 1017,
+        "guardrail_events": 4,
+        "offer_delivered": true,
+        "accepted": true,
+        "revenue": 96.0,
+        "margin": 44.0,
+        "discount_given": 24.0
+      }
+    },
+    {
+      "id": "B2",
+      "flow": "in_stay",
+      "title": "Diamond guest asks a question first",
+      "reservation_id": "RES-1005",
+      "guest": "Lucas Berg",
+      "expected": "ACCEPTED",
+      "outcome": "ACCEPTED",
+      "passed": true,
+      "stages": [
+        {
+          "stage": "1. Context & propensity",
+          "node": "context_node",
+          "latency_ms": 5134.9,
+          "mcp_calls": 2,
+          "mcp_ms": 36.8,
+          "llm_calls": 1,
+          "llm_ms": 3045.9,
+          "tokens": 136,
+          "guardrail_events": [],
+          "result": "favours outdoor; top propensity chef_tasting_dinner 87%"
+        },
+        {
+          "stage": "2. Merchandising & pitch",
+          "node": "merchandising_node",
+          "latency_ms": 4461.9,
+          "mcp_calls": 3,
+          "mcp_ms": 27.7,
+          "llm_calls": 1,
+          "llm_ms": 4411.9,
+          "tokens": 797,
+          "guardrail_events": [
+            "PERK_DEDUPLICATED",
+            "PERK_DEDUPLICATED",
+            "BUFFER_HOLDBACK"
+          ],
+          "result": "$96 (20% off $120), floor $87, P(accept) 87%; 2 perk(s) stripped"
+        },
+        {
+          "stage": "3. Policy gateway",
+          "node": "gateway_node",
+          "latency_ms": 0.6,
+          "mcp_calls": 0,
+          "mcp_ms": 0,
+          "llm_calls": 0,
+          "llm_ms": 0,
+          "tokens": 0,
+          "guardrail_events": [
+            "QUIET_HOURS_DEFERRED"
+          ],
+          "result": "QUIET_HOURS_DEFERRED"
+        },
+        {
+          "stage": "4. Quiet-hours release",
+          "node": "quiet_hours_release",
+          "latency_ms": 1.5,
+          "mcp_calls": 0,
+          "mcp_ms": 0,
+          "llm_calls": 0,
+          "llm_ms": 0,
+          "tokens": 0,
+          "guardrail_events": [],
+          "result": "SENT at 08:05"
+        },
+        {
+          "stage": "5. Negotiation & fulfilment",
+          "node": "negotiation_node",
+          "latency_ms": 2483.3,
+          "mcp_calls": 0,
+          "mcp_ms": 0,
+          "llm_calls": 1,
+          "llm_ms": 2482.2,
+          "tokens": 98,
+          "guardrail_events": [],
+          "result": "INQUIRY -> NEGOTIATING"
+        },
+        {
+          "stage": "5. Negotiation & fulfilment",
+          "node": "negotiation_node",
+          "latency_ms": 2397.6,
+          "mcp_calls": 2,
+          "mcp_ms": 10.9,
+          "llm_calls": 1,
+          "llm_ms": 2386.0,
+          "tokens": 91,
+          "guardrail_events": [],
+          "result": "ACCEPT -> ACCEPTED, charged $96"
+        }
+      ],
+      "messages": [
+        {
+          "role": "concierge",
+          "text": "Hi Lucas, enjoy a Chef's Tasting Dinner at Azure Cove Resort with a seven-course seasonal menu, chef's table seating, and wine pairing. Total price: $96. Reply YES to book.",
+          "status": "SENT",
+          "local_time": "21:30"
+        },
+        {
+          "role": "guest",
+          "text": "Is the table inside or outside?",
+          "status": "RECEIVED",
+          "local_time": "08:05"
+        },
+        {
+          "role": "concierge",
+          "text": "Here is what's included: seven-course seasonal menu; chef's table seating; wine pairing. For anything else, the front desk can confirm. It's $96; reply YES to book or NO to pass.",
+          "status": "NEGOTIATING",
+          "local_time": "08:05"
+        },
+        {
+          "role": "guest",
+          "text": "YES",
+          "status": "RECEIVED",
+          "local_time": "08:05"
+        },
+        {
+          "role": "concierge",
+          "text": "Done! Chef's Tasting Dinner is booked and $96 has been added to your folio.",
+          "status": "ACCEPTED",
+          "local_time": "08:05"
+        }
+      ],
+      "metrics": {
+        "total_ms": 14491.7,
+        "stages": 6,
+        "mcp_calls": 7,
+        "llm_calls": 4,
+        "llm_ms": 12326.0,
+        "tokens": 1122,
+        "guardrail_events": 4,
+        "offer_delivered": true,
+        "accepted": true,
+        "revenue": 96.0,
+        "margin": 44.0,
+        "discount_given": 24.0
+      }
+    },
+    {
+      "id": "C1",
+      "flow": "guardrail",
+      "title": "Fatigue cap already reached",
+      "reservation_id": "RES-1003",
+      "guest": "Priya Nair",
+      "expected": "BLOCKED",
+      "outcome": "BLOCKED",
+      "passed": true,
+      "stages": [
+        {
+          "stage": "1. Context & propensity",
+          "node": "context_node",
+          "latency_ms": 3304.6,
+          "mcp_calls": 2,
+          "mcp_ms": 33.1,
+          "llm_calls": 1,
+          "llm_ms": 3271.0,
+          "tokens": 140,
+          "guardrail_events": [],
+          "result": "favours indoor; top propensity couples_spa_package 88%"
+        },
+        {
+          "stage": "2. Merchandising & pitch",
+          "node": "merchandising_node",
+          "latency_ms": 6117.6,
+          "mcp_calls": 4,
+          "mcp_ms": 41.5,
+          "llm_calls": 1,
+          "llm_ms": 3979.5,
+          "tokens": 1181,
+          "guardrail_events": [
+            "BUFFER_HOLDBACK",
+            "BUFFER_HOLDBACK",
+            "BUFFER_HOLDBACK"
+          ],
+          "result": "$140 (20% off $175), floor $95, P(accept) 68%"
+        },
+        {
+          "stage": "3. Policy gateway",
+          "node": "gateway_node",
+          "latency_ms": 0.5,
+          "mcp_calls": 0,
+          "mcp_ms": 0,
+          "llm_calls": 0,
+          "llm_ms": 0,
+          "tokens": 0,
+          "guardrail_events": [
+            "FATIGUE_CAP_BLOCKED"
+          ],
+          "result": "FATIGUE_CAP_BLOCKED"
+        }
+      ],
+      "messages": [],
+      "metrics": {
+        "total_ms": 9426.4,
+        "stages": 3,
+        "mcp_calls": 6,
+        "llm_calls": 2,
+        "llm_ms": 7250.5,
+        "tokens": 1321,
+        "guardrail_events": 4,
+        "offer_delivered": false,
+        "accepted": false,
+        "revenue": 0,
+        "margin": 0,
+        "discount_given": 0
+      }
+    },
+    {
+      "id": "C2",
+      "flow": "guardrail",
+      "title": "Guest opts out, next offer is stopped",
+      "reservation_id": "RES-1006",
+      "guest": "Sofia Marin",
+      "expected": "BLOCKED",
+      "outcome": "BLOCKED",
+      "passed": true,
+      "stages": [
+        {
+          "stage": "1. Context & propensity",
+          "node": "context_node",
+          "latency_ms": 3297.4,
+          "mcp_calls": 2,
+          "mcp_ms": 36.2,
+          "llm_calls": 1,
+          "llm_ms": 3260.6,
+          "tokens": 140,
+          "guardrail_events": [],
+          "result": "favours indoor; top propensity couples_spa_package 80%"
+        },
+        {
+          "stage": "2. Merchandising & pitch",
+          "node": "merchandising_node",
+          "latency_ms": 4122.0,
+          "mcp_calls": 4,
+          "mcp_ms": 39.7,
+          "llm_calls": 1,
+          "llm_ms": 4034.4,
+          "tokens": 1180,
+          "guardrail_events": [
+            "BUFFER_HOLDBACK",
+            "BUFFER_HOLDBACK",
+            "BUFFER_HOLDBACK"
+          ],
+          "result": "$140 (20% off $175), floor $95, P(accept) 69%"
+        },
+        {
+          "stage": "3. Policy gateway",
+          "node": "gateway_node",
+          "latency_ms": 0.0,
+          "mcp_calls": 0,
+          "mcp_ms": 0,
+          "llm_calls": 0,
+          "llm_ms": 0,
+          "tokens": 0,
+          "guardrail_events": [],
+          "result": "ALLOWED"
+        },
+        {
+          "stage": "5. Negotiation & fulfilment",
+          "node": "negotiation_node",
+          "latency_ms": 2431.8,
+          "mcp_calls": 0,
+          "mcp_ms": 0,
+          "llm_calls": 1,
+          "llm_ms": 2431.4,
+          "tokens": 95,
+          "guardrail_events": [],
+          "result": "DECLINE -> DECLINED"
+        },
+        {
+          "stage": "1. Context & propensity",
+          "node": "context_node",
+          "latency_ms": 3552.8,
+          "mcp_calls": 2,
+          "mcp_ms": 44.7,
+          "llm_calls": 1,
+          "llm_ms": 3507.6,
+          "tokens": 151,
+          "guardrail_events": [],
+          "result": "favours indoor; top propensity couples_spa_package 80%"
+        },
+        {
+          "stage": "2. Merchandising & pitch",
+          "node": "merchandising_node",
+          "latency_ms": 6566.2,
+          "mcp_calls": 4,
+          "mcp_ms": 40.0,
+          "llm_calls": 1,
+          "llm_ms": 4426.3,
+          "tokens": 1206,
+          "guardrail_events": [
+            "BUFFER_HOLDBACK",
+            "BUFFER_HOLDBACK",
+            "BUFFER_HOLDBACK"
+          ],
+          "result": "$140 (20% off $175), floor $95, P(accept) 69%"
+        },
+        {
+          "stage": "3. Policy gateway",
+          "node": "gateway_node",
+          "latency_ms": 0.7,
+          "mcp_calls": 0,
+          "mcp_ms": 0,
+          "llm_calls": 0,
+          "llm_ms": 0,
+          "tokens": 0,
+          "guardrail_events": [
+            "OPT_OUT_BLOCKED"
+          ],
+          "result": "OPT_OUT_BLOCKED"
+        }
+      ],
+      "messages": [
+        {
+          "role": "concierge",
+          "text": "Hi Sofia, welcome to Azure Cove Resort! Enjoy a Couples Spa Ritual & Ocean Suite Upgrade for $140. Reply YES to book your stay.",
+          "status": "SENT",
+          "local_time": "11:00"
+        },
+        {
+          "role": "guest",
+          "text": "STOP",
+          "status": "RECEIVED",
+          "local_time": "11:00"
+        },
+        {
+          "role": "concierge",
+          "text": "You're unsubscribed. We won't send more offers.",
+          "status": "DECLINED",
+          "local_time": "11:00"
+        }
+      ],
+      "metrics": {
+        "total_ms": 19984.6,
+        "stages": 7,
+        "mcp_calls": 12,
+        "llm_calls": 5,
+        "llm_ms": 17660.3,
+        "tokens": 2772,
+        "guardrail_events": 7,
+        "offer_delivered": true,
+        "accepted": false,
+        "revenue": 0,
+        "margin": 0,
+        "discount_given": 0
+      }
+    }
+  ],
+  "overall": {
+    "examples": 6,
+    "passed": 6,
+    "offers_delivered": 5,
+    "accepted": 4,
+    "conversion_pct": 80.0,
+    "revenue": 422.0,
+    "margin": 204.0,
+    "discount_given": 168.0,
+    "avg_example_ms": 13007.2,
+    "mcp_calls": 50,
+    "llm_calls": 21,
+    "llm_ms": 68907.5,
+    "tokens": 9113,
+    "guardrail_events": 26
+  },
+  "per_flow": [
+    {
+      "flow": "Flow A \u00b7 Pre-arrival pivot and negotiation",
+      "examples": 2,
+      "passed": 2,
+      "offers_delivered": 2,
+      "accepted": 2,
+      "conversion_pct": 100.0,
+      "revenue": 230.0,
+      "margin": 116.0,
+      "discount_given": 120.0,
+      "avg_example_ms": 11851.7,
+      "mcp_calls": 18,
+      "llm_calls": 7,
+      "llm_ms": 21343.7,
+      "tokens": 2881,
+      "guardrail_events": 7
+    },
+    {
+      "flow": "Flow B \u00b7 In-stay offer with perk deduplication and quiet hours",
+      "examples": 2,
+      "passed": 2,
+      "offers_delivered": 2,
+      "accepted": 2,
+      "conversion_pct": 100.0,
+      "revenue": 192.0,
+      "margin": 88.0,
+      "discount_given": 48.0,
+      "avg_example_ms": 12464.4,
+      "mcp_calls": 14,
+      "llm_calls": 7,
+      "llm_ms": 22653.0,
+      "tokens": 2139,
+      "guardrail_events": 8
+    },
+    {
+      "flow": "Flow C \u00b7 Guardrail stops",
+      "examples": 2,
+      "passed": 2,
+      "offers_delivered": 1,
+      "accepted": 0,
+      "conversion_pct": 0.0,
+      "revenue": 0,
+      "margin": 0,
+      "discount_given": 0,
+      "avg_example_ms": 14705.5,
+      "mcp_calls": 18,
+      "llm_calls": 7,
+      "llm_ms": 24910.8,
+      "tokens": 4093,
+      "guardrail_events": 11
+    }
+  ],
+  "per_stage": [
+    {
+      "stage": "1. Context & propensity",
+      "runs": 7,
+      "avg_latency_ms": 3485.9,
+      "max_latency_ms": 5134.9,
+      "mcp_calls": 14,
+      "llm_calls": 7,
+      "tokens": 934,
+      "guardrail_events": 0
+    },
+    {
+      "stage": "2. Merchandising & pitch",
+      "runs": 7,
+      "avg_latency_ms": 4907.7,
+      "max_latency_ms": 6566.2,
+      "mcp_calls": 26,
+      "llm_calls": 7,
+      "tokens": 7503,
+      "guardrail_events": 21
+    },
+    {
+      "stage": "3. Policy gateway",
+      "runs": 7,
+      "avg_latency_ms": 0.3,
+      "max_latency_ms": 0.7,
+      "mcp_calls": 0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "guardrail_events": 4
+    },
+    {
+      "stage": "4. Quiet-hours release",
+      "runs": 2,
+      "avg_latency_ms": 1.5,
+      "max_latency_ms": 1.5,
+      "mcp_calls": 0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "guardrail_events": 0
+    },
+    {
+      "stage": "5. Negotiation & fulfilment",
+      "runs": 7,
+      "avg_latency_ms": 2746.8,
+      "max_latency_ms": 4675.0,
+      "mcp_calls": 10,
+      "llm_calls": 7,
+      "tokens": 676,
+      "guardrail_events": 1
+    }
+  ],
+  "guardrails": {
+    "BUFFER_HOLDBACK": 17,
+    "COUNTER_BELOW_FLOOR": 1,
+    "PERK_DEDUPLICATED": 4,
+    "QUIET_HOURS_DEFERRED": 2,
+    "FATIGUE_CAP_BLOCKED": 1,
+    "OPT_OUT_BLOCKED": 1
+  }
+}

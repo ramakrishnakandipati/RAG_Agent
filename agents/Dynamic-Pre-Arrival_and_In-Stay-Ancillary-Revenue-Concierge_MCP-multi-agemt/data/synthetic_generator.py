@@ -85,7 +85,22 @@ def reservations(n: int = 25) -> list[dict]:
                    room_type="Garden View", phase="in_stay", lead_time_hours=2, local_time="22:15",
                    party_size=2, nights=4, previous_weather="cloudy", weather="cloudy", occupancy_pct=81.0,
                    past_spend=1150.0, channel="WhatsApp", proactive_messages_sent=0)
+    rows[2].update(phase="pre_arrival", weather="heavy_rain", previous_weather="sunny", party_size=2,
+                   proactive_messages_sent=0)
     rows[2].update(proactive_messages_sent=2, local_time="11:00")   # fatigue-cap example
+    # Second example of each end-to-end flow
+    rows[3].update(guest_name="Priya Nair", loyalty_tier="Gold", rate_code="BAR", room_type="Standard Twin",
+                   phase="pre_arrival", lead_time_hours=48, local_time="10:30", party_size=2, nights=2,
+                   previous_weather="cloudy", weather="rain", occupancy_pct=68.0, past_spend=610.0,
+                   channel="WhatsApp", proactive_messages_sent=0)
+    rows[4].update(guest_name="Lucas Berg", loyalty_tier="Diamond", rate_code="EXEC_CLUB", room_type="Garden View",
+                   phase="in_stay", lead_time_hours=2, local_time="21:30", party_size=2, nights=5,
+                   previous_weather="sunny", weather="sunny", occupancy_pct=77.0, past_spend=1480.0,
+                   channel="SMS", proactive_messages_sent=0)
+    rows[5].update(guest_name="Sofia Marin", loyalty_tier="Silver", rate_code="BAR", room_type="Standard King",
+                   phase="pre_arrival", lead_time_hours=24, local_time="11:00", party_size=2, nights=2,
+                   previous_weather="sunny", weather="heavy_rain", occupancy_pct=70.0, past_spend=300.0,
+                   channel="SMS", proactive_messages_sent=0)
     return rows
 
 

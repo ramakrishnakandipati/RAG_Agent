@@ -1,12 +1,86 @@
 {
-  "saved_at": "2026-12-10T17:31:48",
+  "saved_at": "2026-12-10T18:02:44",
   "transcripts": {
+    "RES-1001": {
+      "status": "ACCEPTED",
+      "messages": [
+        {
+          "role": "concierge",
+          "text": "Hi Maya, enjoy a couples spa ritual with side-by-side massage & heated hydrotherapy pool, plus an ocean suite upgrade with private plunge pool & sea view. All for $140. Reply YES to book.",
+          "status": "SENT",
+          "local_time": "14:00",
+          "channel": "SMS",
+          "images": [
+            "assets/spa/couples_spa.png",
+            "assets/rooms/ocean_suite.png"
+          ]
+        },
+        {
+          "role": "guest",
+          "text": "Can we do $115?",
+          "status": "RECEIVED",
+          "local_time": "14:00",
+          "channel": "SMS"
+        },
+        {
+          "role": "concierge",
+          "text": "Done! Couples Spa Ritual + Ocean Suite Upgrade is booked and $115 has been added to your folio.",
+          "status": "ACCEPTED",
+          "local_time": "14:00",
+          "channel": "SMS"
+        }
+      ]
+    },
+    "RES-1004": {
+      "status": "ACCEPTED",
+      "messages": [
+        {
+          "role": "concierge",
+          "text": "Hi Priya, enjoy a Couples Spa Ritual & Ocean Suite Upgrade for $140. Reply YES to book.",
+          "status": "SENT",
+          "local_time": "10:30",
+          "channel": "WhatsApp",
+          "images": [
+            "assets/spa/couples_spa.png",
+            "assets/rooms/ocean_suite.png"
+          ]
+        },
+        {
+          "role": "guest",
+          "text": "Would you take $85 for the spa + upgrade?",
+          "status": "RECEIVED",
+          "local_time": "10:30",
+          "channel": "WhatsApp"
+        },
+        {
+          "role": "concierge",
+          "text": "I can't do $85, but I can offer $115. Reply YES to book it.",
+          "status": "NEGOTIATING",
+          "local_time": "10:30",
+          "channel": "WhatsApp"
+        },
+        {
+          "role": "guest",
+          "text": "Yes please",
+          "status": "RECEIVED",
+          "local_time": "10:30",
+          "channel": "WhatsApp"
+        },
+        {
+          "role": "concierge",
+          "text": "Done! Couples Spa Ritual + Ocean Suite Upgrade is booked and $115 has been added to your folio.",
+          "status": "ACCEPTED",
+          "local_time": "10:30",
+          "channel": "WhatsApp"
+        }
+      ]
+    },
     "RES-1002": {
       "status": "ACCEPTED",
       "messages": [
         {
           "role": "concierge",
-          "text": "Hi Daniel, enjoy a Chef's Tasting Dinner at Azure Cove Resort: seven-course seasonal menu, chef's table seating & wine pairing. $96. Reply YES to reserve.",
+          "text": "Dear Daniel, enjoy a luxurious Chef's Tasting Dinner at Azure Cove Resort with a seven-course seasonal menu, chef's table seating, and wine pairing. For $96, reply YES to reserve your spot.",
           "status": "SENT",
           "local_time": "22:15",
           "channel": "WhatsApp",
@@ -31,14 +105,62 @@
         }
       ]
     },
-    "RES-1001": {
+    "RES-1005": {
       "status": "ACCEPTED",
       "messages": [
         {
           "role": "concierge",
-          "text": "Hi Maya, enjoy a Couples Spa Ritual & Ocean Suite Upgrade for $140. Reply YES to secure your stay at Azure Cove Resort.",
+          "text": "Hi Lucas, enjoy a Chef's Tasting Dinner at Azure Cove Resort with a seven-course seasonal menu, chef's table seating, and wine pairing. Total price: $96. Reply YES to book.",
           "status": "SENT",
-          "local_time": "14:00",
+          "local_time": "21:30",
+          "channel": "SMS",
+          "images": [
+            "assets/dining/chef_tasting.png"
+          ],
+          "delivered_at": "08:05"
+        },
+        {
+          "role": "guest",
+          "text": "Is the table inside or outside?",
+          "status": "RECEIVED",
+          "local_time": "08:05",
+          "channel": "SMS"
+        },
+        {
+          "role": "concierge",
+          "text": "Here is what's included: seven-course seasonal menu; chef's table seating; wine pairing. For anything else, the front desk can confirm. It's $96; reply YES to book or NO to pass.",
+          "status": "NEGOTIATING",
+          "local_time": "08:05",
+          "channel": "SMS"
+        },
+        {
+          "role": "guest",
+          "text": "YES",
+          "status": "RECEIVED",
+          "local_time": "08:05",
+          "channel": "SMS"
+        },
+        {
+          "role": "concierge",
+          "text": "Done! Chef's Tasting Dinner is booked and $96 has been added to your folio.",
+          "status": "ACCEPTED",
+          "local_time": "08:05",
+          "channel": "SMS"
+        }
+      ]
+    },
+    "RES-1003": {
+      "status": "BLOCKED",
+      "messages": []
+    },
+    "RES-1006": {
+      "status": "DECLINED",
+      "messages": [
+        {
+          "role": "concierge",
+          "text": "Hi Sofia, welcome to Azure Cove Resort! Enjoy a Couples Spa Ritual & Ocean Suite Upgrade for $140. Reply YES to book your stay.",
+          "status": "SENT",
+          "local_time": "11:00",
           "channel": "SMS",
           "images": [
             "assets/spa/couples_spa.png",
@@ -47,16 +169,16 @@
         },
         {
           "role": "guest",
-          "text": "Can we do $115?",
+          "text": "STOP",
           "status": "RECEIVED",
-          "local_time": "14:00",
+          "local_time": "11:00",
           "channel": "SMS"
         },
         {
           "role": "concierge",
-          "text": "Done! Couples Spa Ritual + Ocean Suite Upgrade is booked and $115 has been added to your folio.",
-          "status": "ACCEPTED",
-          "local_time": "14:00",
+          "text": "You're unsubscribed. We won't send more offers.",
+          "status": "DECLINED",
+          "local_time": "11:00",
           "channel": "SMS"
         }
       ]

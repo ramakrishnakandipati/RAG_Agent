@@ -92,16 +92,17 @@ def capture(page: Page) -> None:
     page.screenshot(path=config.SCREENSHOT_DIR / "01_flask_swagger.png", full_page=True)
 
     post("demo/reset")
+    chat = page.locator('[data-testid="stChatMessage"]')
     page.goto(UI)
     page.get_by_role("tab", name=re.compile("Concierge Chat")).wait_for(timeout=120_000)
     settle(page)
     page.get_by_role("button", name=re.compile("Flow 1")).click()
-    page.get_by_text("has been added to your folio").wait_for(timeout=600_000)
+    chat.get_by_text("has been added to your folio").wait_for(timeout=600_000)
     settle(page)
     shot(page, "02_tab1_chat_flow1")
     page.get_by_role("button", name=re.compile("Flow 2")).click()
     page.get_by_text("Held for quiet hours, delivered at").wait_for(timeout=600_000)
-    page.get_by_text("has been added to your folio").wait_for(timeout=600_000)
+    chat.get_by_text("has been added to your folio").wait_for(timeout=600_000)
     settle(page)
     shot(page, "03_tab1_chat_flow2")
 
@@ -119,6 +120,18 @@ def capture(page: Page) -> None:
         open_tab(page, label)
         shot(page, name)
 
+    open_tab(page, "🔁 End-to-End Flows")
+    page.get_by_role("button", name=re.compile("Run all end-to-end flows")).click()
+    page.get_by_text("Last run").wait_for(timeout=900_000)
+    settle(page, 4000)
+    for label, name in (("Pre-arrival flow", "09_tab7_flow_pre_arrival"), ("In-stay flow", "10_tab7_flow_in_stay"),
+                        ("Guardrail flow", "11_tab7_flow_guardrail"), ("Overall metrics", "12_tab7_flow_overall")):
+        open_tab(page, "🔁 End-to-End Flows")
+        open_tab(page, label)
+        if heading := {"Pre-arrival flow": "Flow A", "In-stay flow": "Flow B", "Guardrail flow": "Flow C"}.get(label):
+            page.get_by_role("heading", name=re.compile(heading)).wait_for(timeout=30_000)   # right flow shown
+        shot(page, name)
+
 
 def render_diagrams(page: Page) -> None:
     """Export the README's Mermaid diagrams as static SVG and PNG. Needs the Mermaid CDN once."""
@@ -130,7 +143,8 @@ def render_diagrams(page: Page) -> None:
     except Exception as exc:
         log.warning("diagrams skipped, Mermaid CDN unavailable: %s", exc)
         return
-    for name, source in zip(["architecture", "flow1_sequence", "flow2_sequence"], blocks):
+    for name, source in zip(["architecture", "flow1_sequence", "flow2_sequence",
+             "flow_a_metrics", "flow_b_metrics", "flow_c_metrics"], blocks):
         svg = page.evaluate("async ([id, src]) => { const r = await mermaid.render(id, src);"
                             " document.getElementById('out').innerHTML = r.svg; return r.svg; }", [name, source])
         (config.VIZ_DIR / f"{name}.html").write_text(

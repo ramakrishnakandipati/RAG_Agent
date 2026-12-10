@@ -11,7 +11,7 @@ from typing import Any, Callable, Optional
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
-from agents import config, context_agent, merchandising_agent, negotiation_agent
+from agents import config, context_agent, llm, merchandising_agent, negotiation_agent
 from agents.state import ConciergeState
 from mcp_servers import gateway, store
 
@@ -27,9 +27,11 @@ def _gateway_node(state: ConciergeState) -> ConciergeState:
 def _traced(name: str, node: Callable[[ConciergeState], ConciergeState]) -> Callable:
     def wrapper(state: ConciergeState) -> ConciergeState:
         started, first_call = time.perf_counter(), len(gateway.calls)
+        first_llm, first_event = len(llm.calls), len(store.session_events)
         update = node(state)
         entry = {"node": name, "latency_ms": round((time.perf_counter() - started) * 1000, 1),
-                 "mcp_calls": gateway.calls[first_call:], "output": {k: v for k, v in update.items()}}
+                 "mcp_calls": gateway.calls[first_call:], "llm_calls": llm.calls[first_llm:],
+                 "guardrail_events": store.session_events[first_event:], "output": dict(update)}
         return {**update, "trace": state.get("trace", []) + [entry]}
     return wrapper
 

@@ -22,6 +22,7 @@ from agents import config
 log = config.get_logger("llm")
 T = TypeVar("T", bound=BaseModel)
 _health_cache: tuple[float, dict[str, Any]] | None = None
+calls: list[dict[str, Any]] = []   # one entry per successful model call
 
 
 def _client(timeout: float) -> OpenAI:
@@ -88,8 +89,13 @@ def structured(schema: type[T], system: str, user: str, images: Optional[list[Pa
             except BadRequestError:  # server without JSON-schema support
                 response = client.chat.completions.create(**kwargs)
             parsed = schema.model_validate(_extract_json(response.choices[0].message.content or ""))
-            return parsed, {"engine": config.LLM_MODEL, "attempts": attempt,
-                            "latency_ms": round((time.perf_counter() - started) * 1000, 1)}
+            usage = response.usage
+            meta = {"engine": config.LLM_MODEL, "attempts": attempt,
+                    "latency_ms": round((time.perf_counter() - started) * 1000, 1)}
+            calls.append({**meta, "schema": schema.__name__,
+                          "prompt_tokens": usage.prompt_tokens if usage else 0,
+                          "completion_tokens": usage.completion_tokens if usage else 0})
+            return parsed, meta
         except Exception as exc:  # model trouble must never break a guest flow
             log.warning("%s attempt %d failed: %s", schema.__name__, attempt, exc)
     return None, meta

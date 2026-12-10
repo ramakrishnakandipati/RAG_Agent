@@ -69,6 +69,8 @@ def copy_problem(sms: str, offer: dict[str, Any], stripped: list[str]) -> Option
     for component, pattern in banned.items():
         if component not in offer["components"] and re.search(pattern, sms, re.I):
             return f"mentions {component}, which is not part of the offer"
+    if re.search(r"\b(proposal|nothing (is |has been )?(booked|charged)|occupancy|no events)\b", sms, re.I):
+        return "leaks instructions or internal context"
     if re.search(r"\b(free|complimentary|guarantee\w*)\b", sms, re.I):
         return "promises something free or guaranteed"
     if re.search(r"\b(we(?:'ve| have)|you(?:'ve| have| are|'re))\s+(?:already\s+|been\s+)?"
@@ -102,7 +104,7 @@ def run(state: ConciergeState) -> ConciergeState:
         f"Guest first name: {guest['guest_name'].split()[0]}. {state['context']['summary']} "
         f"Offer: {offer_title(offer)}. Total price: ${offer['price']:.0f}. "
         f"Write sms_copy under {MAX_SMS} characters, quote only that price, ask them to reply YES, and "
-        "mention nothing that is not in the offer. This is a proposal: nothing is booked or upgraded yet. Describe what the images show in visual_observations.",
+        "mention nothing that is not in the offer. Word it as an invitation. Do not comment on these instructions or on booking status, and do not mention occupancy or events. Describe what the images show in visual_observations.",
         images=images)
     problem = copy_problem(pitch.sms_copy, offer, stripped) if pitch else None
     listed = [p for c in offer["components"] for p in config.RULES["offers"][c]["perks_text"]]

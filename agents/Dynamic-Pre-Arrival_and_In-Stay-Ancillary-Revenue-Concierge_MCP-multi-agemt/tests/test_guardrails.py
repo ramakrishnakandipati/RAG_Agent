@@ -71,6 +71,13 @@ def test_below_floor_offer_is_countered_not_charged(client):
     assert done["reply"]["charged"] == 115
 
 
+def test_question_is_answered_from_catalogue_only(client):
+    post(client, "trigger/evaluate", reservation_id="RES-1001")
+    done = post(client, "chat/reply", reservation_id="RES-1001", message="Is the spa outdoors?").get_json()
+    assert done["status"] == "NEGOTIATING" and done["reservation"]["folio"] == []
+    assert "side-by-side massage" in done["reply"]["text"] and "front desk" in done["reply"]["text"]
+
+
 def test_decline(client):
     post(client, "trigger/evaluate", reservation_id="RES-1001")
     done = post(client, "chat/reply", reservation_id="RES-1001", message="No thanks").get_json()
@@ -89,7 +96,9 @@ def test_unclear_messages_never_consent(message):
     ("We've upgraded your stay to include a spa for $140. Reply YES.", False),
     ("Your spa is booked for $140.", False),
     ("Spa and suite for $120, was $175. Reply YES.", False),
-    ("Spa for $140 with free breakfast. Reply YES.", False)])
+    ("Spa for $140 with free breakfast. Reply YES.", False),
+    ("Spa for $140. Reply YES. This is a proposal, nothing booked yet.", False),
+    ("Spa for $140. No events scheduled, just relaxation. Reply YES.", False)])
 def test_pitch_copy_guard(sms, ok):
     offer = {"price": 140.0, "components": ["couples_spa_package"]}
     assert (copy_problem(sms, offer, []) is None) is ok
@@ -119,6 +128,19 @@ def test_sold_out_after_offer_charges_nothing(client):
     store.inventory["ocean_suite"]["available"] = 0
     done = post(client, "chat/reply", reservation_id="RES-1001", message="YES").get_json()
     assert done["reservation"]["folio"] == [] and store.inventory["spa_couples"]["available"] == 4
+
+
+def test_end_to_end_flows_and_metrics(client):
+    report = client.post("/api/v1/flows/run", json={}).get_json()["report"]
+    assert [e["id"] for e in report["examples"] if not e["passed"]] == []
+    assert all(sum(e["flow"] == flow for e in report["examples"]) >= 2 for flow in report["flows"])
+    overall = report["overall"]
+    assert overall["accepted"] == 4 and overall["offers_delivered"] == 5   # C2 delivers, then opts out
+    assert overall["revenue"] == sum(e["metrics"]["revenue"] for e in report["examples"])
+    assert {"FATIGUE_CAP_BLOCKED", "OPT_OUT_BLOCKED", "QUIET_HOURS_DEFERRED", "PERK_DEDUPLICATED",
+            "COUNTER_BELOW_FLOOR", "BUFFER_HOLDBACK"} <= set(report["guardrails"])
+    assert all(e["stages"] for e in report["examples"])
+    assert client.get("/api/v1/flows").get_json()["report"]["overall"] == overall
 
 
 def test_endpoints_and_validation(client):

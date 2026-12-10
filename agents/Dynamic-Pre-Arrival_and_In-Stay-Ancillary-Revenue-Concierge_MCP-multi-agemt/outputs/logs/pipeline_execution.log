@@ -96,3 +96,920 @@
 2026-12-10 17:32:03,416 INFO arc.e2e | screenshot 07_tab4_trace
 2026-12-10 17:32:08,704 INFO arc.e2e | screenshot 08_tab6_gallery
 2026-12-10 17:32:08,768 INFO arc.e2e | E2E verification passed; screenshots in D:\Ramakrishna_D\Python\GitProjects\RAG_Agent\agents\Dynamic-Pre-Arrival_and_In-Stay-Ancillary-Revenue-Concierge_MCP-multi-agemt\outputs\screenshots
+2026-12-10 17:37:43,886 INFO arc.data | wrote 5000 training rows and 25 reservations to D:\Ramakrishna_D\Python\GitProjects\RAG_Agent\agents\Dynamic-Pre-Arrival_and_In-Stay-Ancillary-Revenue-Concierge_MCP-multi-agemt\data
+2026-12-10 17:38:01,096 INFO arc.data | wrote 5000 training rows and 25 reservations to D:\Ramakrishna_D\Python\GitProjects\RAG_Agent\agents\Dynamic-Pre-Arrival_and_In-Stay-Ancillary-Revenue-Concierge_MCP-multi-agemt\data
+2026-12-10 17:38:01,369 INFO arc.assets | wrote assets/rooms/ocean_suite.png
+2026-12-10 17:38:01,396 INFO arc.assets | wrote assets/spa/couples_spa.png
+2026-12-10 17:38:01,430 INFO arc.assets | wrote assets/dining/chef_tasting.png
+2026-12-10 17:38:01,460 INFO arc.assets | wrote assets/rooms/late_checkout.png
+2026-12-10 17:38:01,491 INFO arc.assets | wrote assets/dining/breakfast.png
+2026-12-10 17:38:01,523 INFO arc.assets | wrote assets/cabana/pool_cabana.png
+2026-12-10 17:38:05,545 INFO arc.ml | ocean_suite_upgrade trained on cuda:0, AUC 0.707
+2026-12-10 17:38:05,833 INFO arc.ml | couples_spa_package trained on cuda:0, AUC 0.734
+2026-12-10 17:38:06,113 INFO arc.ml | chef_tasting_dinner trained on cuda:0, AUC 0.720
+2026-12-10 17:38:06,406 INFO arc.ml | late_checkout_4pm trained on cuda:0, AUC 0.708
+2026-12-10 17:38:31,637 INFO arc.api | API ready, LLM online=True
+2026-12-10 17:38:36,879 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:38:36,911 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:38:40,028 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:38:40,034 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:38:40,037 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:38:40,041 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:38:40,042 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:38:40,045 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:38:40,067 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:38:46,321 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:38:46,329 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:38:46,334 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:38:46,615 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 17:38:46,651 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 17:38:49,973 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 17:38:49,974 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 17:38:49,978 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 17:38:49,983 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 17:38:49,987 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 17:38:50,005 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 17:38:54,342 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 17:38:58,915 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 17:38:58,924 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 17:38:58,989 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1003
+2026-12-10 17:38:59,018 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1003
+2026-12-10 17:39:02,282 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1003
+2026-12-10 17:39:02,288 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10 17:39:02,293 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1003
+2026-12-10 17:39:02,296 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10 17:39:02,297 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:39:02,300 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1003
+2026-12-10 17:39:02,320 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1003
+2026-12-10 17:39:06,609 INFO arc.guardrail | FATIGUE_CAP_BLOCKED RES-1003 proactive_messages_sent=2 cap=2
+2026-12-10 17:39:06,620 INFO arc.e2e | API flows passed
+2026-12-10 17:39:14,469 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:39:14,500 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:39:17,625 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:39:17,631 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:39:17,637 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:39:17,640 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:39:17,641 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:39:17,644 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:39:17,663 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:39:23,970 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:39:23,980 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:39:23,986 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:39:31,401 INFO arc.e2e | screenshot 02_tab1_chat_flow1
+2026-12-10 17:39:31,488 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 17:39:31,515 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 17:39:34,702 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 17:39:34,704 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 17:39:34,708 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 17:39:34,713 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 17:39:34,717 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 17:39:34,734 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 17:39:38,837 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 17:39:41,283 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 17:39:41,292 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 17:39:48,393 INFO arc.e2e | screenshot 03_tab1_chat_flow2
+2026-12-10 17:39:53,819 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:39:53,848 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:39:56,812 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:39:56,818 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:39:56,820 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:39:56,825 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:39:56,825 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:39:56,829 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:39:56,851 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:40:06,041 INFO arc.e2e | screenshot 04_tab2_simulator
+2026-12-10 17:40:06,054 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:40:06,090 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:40:09,134 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:40:09,139 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:40:09,144 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:40:09,148 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:40:09,148 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:40:09,151 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:40:09,172 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:40:17,897 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:40:17,903 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:40:17,909 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:40:22,772 INFO arc.e2e | screenshot 05_tab3_guardrails
+2026-12-10 17:40:27,593 INFO arc.e2e | screenshot 06_tab5_pricing_lab
+2026-12-10 17:40:32,421 INFO arc.e2e | screenshot 07_tab4_trace
+2026-12-10 17:40:37,483 INFO arc.e2e | screenshot 08_tab6_gallery
+2026-12-10 17:40:43,215 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:40:43,243 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:40:46,359 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:40:46,369 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:40:46,372 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:40:46,375 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:40:46,376 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:40:46,378 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:40:46,401 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:40:52,762 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:40:52,772 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:40:52,777 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:40:52,789 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1004
+2026-12-10 17:40:52,820 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1004
+2026-12-10 17:40:56,074 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1004
+2026-12-10 17:40:56,083 INFO arc.guardrail | BUFFER_HOLDBACK RES-1004 spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10 17:40:56,086 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1004
+2026-12-10 17:40:56,090 INFO arc.guardrail | BUFFER_HOLDBACK RES-1004 ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10 17:40:56,090 INFO arc.guardrail | BUFFER_HOLDBACK RES-1004 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:40:56,093 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1004
+2026-12-10 17:40:56,114 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1004
+2026-12-10 17:41:04,865 INFO arc.guardrail | COUNTER_BELOW_FLOOR RES-1004 guest offered 85, countered at 115
+2026-12-10 17:41:07,270 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1004
+2026-12-10 17:41:07,281 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1004
+2026-12-10 17:41:07,289 INFO arc.gateway | mcp-pms.post_folio_charge RES-1004
+2026-12-10 17:41:07,301 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 17:41:07,330 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 17:41:10,279 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 17:41:10,280 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 17:41:10,291 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 17:41:10,297 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 17:41:10,300 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 17:41:10,317 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 17:41:14,417 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 17:41:16,893 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 17:41:16,905 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 17:41:16,921 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1005
+2026-12-10 17:41:16,962 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1005
+2026-12-10 17:41:20,226 INFO arc.guardrail | PERK_DEDUPLICATED RES-1005 late_checkout_4pm already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)
+2026-12-10 17:41:20,231 INFO arc.guardrail | PERK_DEDUPLICATED RES-1005 breakfast_buffet already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)
+2026-12-10 17:41:20,240 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1005
+2026-12-10 17:41:20,246 INFO arc.guardrail | BUFFER_HOLDBACK RES-1005 chef_table: available=2 total=10 held=1 sellable=1
+2026-12-10 17:41:20,251 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1005
+2026-12-10 17:41:20,276 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1005
+2026-12-10 17:41:26,538 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1005 local_time=21:30 scheduled for 08:05
+2026-12-10 17:41:31,542 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1005
+2026-12-10 17:41:31,554 INFO arc.gateway | mcp-pms.post_folio_charge RES-1005
+2026-12-10 17:41:31,568 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1003
+2026-12-10 17:41:31,598 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1003
+2026-12-10 17:41:34,754 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1003
+2026-12-10 17:41:34,762 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10 17:41:34,764 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1003
+2026-12-10 17:41:34,768 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10 17:41:34,769 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:41:34,772 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1003
+2026-12-10 17:41:34,793 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1003
+2026-12-10 17:41:38,849 INFO arc.guardrail | FATIGUE_CAP_BLOCKED RES-1003 proactive_messages_sent=2 cap=2
+2026-12-10 17:41:38,868 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1006
+2026-12-10 17:41:38,907 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1006
+2026-12-10 17:41:44,326 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1006
+2026-12-10 17:41:44,333 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10 17:41:44,339 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1006
+2026-12-10 17:41:44,345 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10 17:41:44,347 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:41:44,354 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1006
+2026-12-10 17:41:44,381 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1006
+2026-12-10 17:41:50,933 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1006
+2026-12-10 17:41:50,980 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1006
+2026-12-10 17:41:54,357 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1006
+2026-12-10 17:41:54,368 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10 17:41:54,375 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1006
+2026-12-10 17:41:54,381 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10 17:41:54,382 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:41:54,387 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1006
+2026-12-10 17:41:54,417 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1006
+2026-12-10 17:41:58,537 INFO arc.guardrail | OPT_OUT_BLOCKED RES-1006 guest opted out
+2026-12-10 17:42:16,725 INFO arc.e2e | screenshot 09_tab7_flow_pre_arrival
+2026-12-10 17:42:24,867 INFO arc.e2e | screenshot 10_tab7_flow_in_stay
+2026-12-10 17:42:33,000 INFO arc.e2e | screenshot 11_tab7_flow_guardrail
+2026-12-10 17:42:41,107 INFO arc.e2e | screenshot 12_tab7_flow_overall
+2026-12-10 17:42:41,151 INFO arc.e2e | E2E verification passed; screenshots in D:\Ramakrishna_D\Python\GitProjects\RAG_Agent\agents\Dynamic-Pre-Arrival_and_In-Stay-Ancillary-Revenue-Concierge_MCP-multi-agemt\outputs\screenshots
+2026-12-10 17:43:03,353 INFO arc.data | wrote 5000 training rows and 25 reservations to D:\Ramakrishna_D\Python\GitProjects\RAG_Agent\agents\Dynamic-Pre-Arrival_and_In-Stay-Ancillary-Revenue-Concierge_MCP-multi-agemt\data
+2026-12-10 17:43:03,550 INFO arc.assets | wrote assets/rooms/ocean_suite.png
+2026-12-10 17:43:03,568 INFO arc.assets | wrote assets/spa/couples_spa.png
+2026-12-10 17:43:03,586 INFO arc.assets | wrote assets/dining/chef_tasting.png
+2026-12-10 17:43:03,604 INFO arc.assets | wrote assets/rooms/late_checkout.png
+2026-12-10 17:43:03,620 INFO arc.assets | wrote assets/dining/breakfast.png
+2026-12-10 17:43:03,639 INFO arc.assets | wrote assets/cabana/pool_cabana.png
+2026-12-10 17:43:06,180 INFO arc.ml | ocean_suite_upgrade trained on cuda:0, AUC 0.707
+2026-12-10 17:43:06,372 INFO arc.ml | couples_spa_package trained on cuda:0, AUC 0.734
+2026-12-10 17:43:06,560 INFO arc.ml | chef_tasting_dinner trained on cuda:0, AUC 0.720
+2026-12-10 17:43:06,746 INFO arc.ml | late_checkout_4pm trained on cuda:0, AUC 0.708
+2026-12-10 17:43:28,748 INFO arc.api | API ready, LLM online=True
+2026-12-10 17:43:33,450 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:43:33,484 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:43:36,881 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:43:36,890 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:43:36,895 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:43:36,902 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:43:36,903 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:43:36,909 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:43:36,939 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:43:43,402 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:43:43,414 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:43:43,423 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:43:43,740 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 17:43:43,767 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 17:43:46,937 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 17:43:46,943 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 17:43:46,953 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 17:43:46,957 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 17:43:46,960 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 17:43:46,977 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 17:43:51,263 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 17:43:55,840 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 17:43:55,854 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 17:43:55,940 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1003
+2026-12-10 17:43:55,976 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1003
+2026-12-10 17:43:59,123 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1003
+2026-12-10 17:43:59,131 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10 17:43:59,137 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1003
+2026-12-10 17:43:59,143 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10 17:43:59,144 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:43:59,149 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1003
+2026-12-10 17:43:59,178 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1003
+2026-12-10 17:44:03,030 INFO arc.guardrail | FATIGUE_CAP_BLOCKED RES-1003 proactive_messages_sent=2 cap=2
+2026-12-10 17:44:03,037 INFO arc.e2e | API flows passed
+2026-12-10 17:44:11,386 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:44:11,418 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:44:38,248 INFO arc.data | wrote 5000 training rows and 25 reservations to D:\Ramakrishna_D\Python\GitProjects\RAG_Agent\agents\Dynamic-Pre-Arrival_and_In-Stay-Ancillary-Revenue-Concierge_MCP-multi-agemt\data
+2026-12-10 17:44:38,449 INFO arc.assets | wrote assets/rooms/ocean_suite.png
+2026-12-10 17:44:38,468 INFO arc.assets | wrote assets/spa/couples_spa.png
+2026-12-10 17:44:38,488 INFO arc.assets | wrote assets/dining/chef_tasting.png
+2026-12-10 17:44:38,505 INFO arc.assets | wrote assets/rooms/late_checkout.png
+2026-12-10 17:44:38,522 INFO arc.assets | wrote assets/dining/breakfast.png
+2026-12-10 17:44:38,542 INFO arc.assets | wrote assets/cabana/pool_cabana.png
+2026-12-10 17:44:41,083 INFO arc.ml | ocean_suite_upgrade trained on cuda:0, AUC 0.707
+2026-12-10 17:44:41,286 INFO arc.ml | couples_spa_package trained on cuda:0, AUC 0.734
+2026-12-10 17:44:41,482 INFO arc.ml | chef_tasting_dinner trained on cuda:0, AUC 0.720
+2026-12-10 17:44:41,679 INFO arc.ml | late_checkout_4pm trained on cuda:0, AUC 0.708
+2026-12-10 17:45:03,817 INFO arc.api | API ready, LLM online=True
+2026-12-10 17:45:08,315 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:45:08,362 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:45:11,470 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:45:11,481 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:45:11,484 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:45:11,489 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:45:11,489 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:45:11,492 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:45:11,515 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:45:17,931 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:45:17,946 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:45:17,958 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:45:18,274 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 17:45:18,311 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 17:45:21,520 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 17:45:21,522 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 17:45:21,531 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 17:45:21,538 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 17:45:21,542 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 17:45:21,557 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 17:45:26,322 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 17:45:30,840 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 17:45:30,850 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 17:45:30,923 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1003
+2026-12-10 17:45:30,954 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1003
+2026-12-10 17:45:33,709 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1003
+2026-12-10 17:45:33,720 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10 17:45:33,724 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1003
+2026-12-10 17:45:33,729 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10 17:45:33,729 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:45:33,733 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1003
+2026-12-10 17:45:33,754 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1003
+2026-12-10 17:45:37,867 INFO arc.guardrail | FATIGUE_CAP_BLOCKED RES-1003 proactive_messages_sent=2 cap=2
+2026-12-10 17:45:37,877 INFO arc.e2e | API flows passed
+2026-12-10 17:45:46,104 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:45:46,136 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:45:49,291 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:45:49,301 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:45:49,304 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:45:49,308 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:45:49,309 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:45:49,313 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:45:49,333 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:45:55,687 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:45:55,701 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:45:55,707 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:46:03,000 INFO arc.e2e | screenshot 02_tab1_chat_flow1
+2026-12-10 17:46:03,066 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 17:46:03,096 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 17:46:06,226 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 17:46:06,228 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 17:46:06,238 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 17:46:06,244 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 17:46:06,247 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 17:46:06,263 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 17:46:10,312 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 17:46:12,800 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 17:46:12,815 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 17:46:20,077 INFO arc.e2e | screenshot 03_tab1_chat_flow2
+2026-12-10 17:46:25,499 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:46:25,529 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:46:28,661 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:46:28,670 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:46:28,676 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:46:28,682 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:46:28,683 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:46:28,686 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:46:28,708 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:46:37,774 INFO arc.e2e | screenshot 04_tab2_simulator
+2026-12-10 17:46:37,808 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:46:37,839 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:46:40,960 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:46:40,967 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:46:40,972 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:46:40,979 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:46:40,980 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:46:40,985 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:46:41,014 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:46:49,821 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:46:49,830 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:46:49,839 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:46:54,734 INFO arc.e2e | screenshot 05_tab3_guardrails
+2026-12-10 17:46:59,579 INFO arc.e2e | screenshot 06_tab5_pricing_lab
+2026-12-10 17:47:04,410 INFO arc.e2e | screenshot 07_tab4_trace
+2026-12-10 17:47:09,550 INFO arc.e2e | screenshot 08_tab6_gallery
+2026-12-10 17:47:15,457 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:47:15,491 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:47:18,713 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:47:18,725 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:47:18,730 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:47:18,733 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:47:18,735 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:47:18,738 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:47:18,762 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:47:25,091 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:47:25,104 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:47:25,114 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:47:25,127 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1004
+2026-12-10 17:47:25,157 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1004
+2026-12-10 17:47:28,447 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1004
+2026-12-10 17:47:28,459 INFO arc.guardrail | BUFFER_HOLDBACK RES-1004 spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10 17:47:28,464 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1004
+2026-12-10 17:47:28,469 INFO arc.guardrail | BUFFER_HOLDBACK RES-1004 ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10 17:47:28,470 INFO arc.guardrail | BUFFER_HOLDBACK RES-1004 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:47:28,475 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1004
+2026-12-10 17:47:28,506 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1004
+2026-12-10 17:47:36,807 INFO arc.guardrail | COUNTER_BELOW_FLOOR RES-1004 guest offered 85, countered at 115
+2026-12-10 17:47:39,145 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1004
+2026-12-10 17:47:39,156 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1004
+2026-12-10 17:47:39,165 INFO arc.gateway | mcp-pms.post_folio_charge RES-1004
+2026-12-10 17:47:39,181 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 17:47:39,214 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 17:47:42,314 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 17:47:42,315 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 17:47:42,324 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 17:47:42,331 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 17:47:42,335 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 17:47:42,356 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 17:47:47,068 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 17:47:49,540 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 17:47:49,555 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 17:47:49,571 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1005
+2026-12-10 17:47:49,618 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1005
+2026-12-10 17:47:54,835 INFO arc.guardrail | PERK_DEDUPLICATED RES-1005 late_checkout_4pm already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)
+2026-12-10 17:47:54,838 INFO arc.guardrail | PERK_DEDUPLICATED RES-1005 breakfast_buffet already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)
+2026-12-10 17:47:54,848 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1005
+2026-12-10 17:47:54,856 INFO arc.guardrail | BUFFER_HOLDBACK RES-1005 chef_table: available=2 total=10 held=1 sellable=1
+2026-12-10 17:47:54,861 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1005
+2026-12-10 17:47:54,885 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1005
+2026-12-10 17:47:59,490 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1005 local_time=21:30 scheduled for 08:05
+2026-12-10 17:48:04,369 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1005
+2026-12-10 17:48:04,380 INFO arc.gateway | mcp-pms.post_folio_charge RES-1005
+2026-12-10 17:48:04,391 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1003
+2026-12-10 17:48:04,424 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1003
+2026-12-10 17:48:07,626 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1003
+2026-12-10 17:48:07,635 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10 17:48:07,640 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1003
+2026-12-10 17:48:07,645 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10 17:48:07,646 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:48:07,649 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1003
+2026-12-10 17:48:07,674 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1003
+2026-12-10 17:48:13,826 INFO arc.guardrail | FATIGUE_CAP_BLOCKED RES-1003 proactive_messages_sent=2 cap=2
+2026-12-10 17:48:13,843 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1006
+2026-12-10 17:48:13,887 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1006
+2026-12-10 17:48:17,234 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1006
+2026-12-10 17:48:17,243 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10 17:48:17,249 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1006
+2026-12-10 17:48:17,256 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10 17:48:17,257 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:48:17,262 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1006
+2026-12-10 17:48:17,292 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1006
+2026-12-10 17:48:23,811 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1006
+2026-12-10 17:48:23,859 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1006
+2026-12-10 17:48:27,301 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1006
+2026-12-10 17:48:27,310 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10 17:48:27,316 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1006
+2026-12-10 17:48:27,320 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10 17:48:27,320 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:48:27,323 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1006
+2026-12-10 17:48:27,345 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1006
+2026-12-10 17:48:33,663 INFO arc.guardrail | OPT_OUT_BLOCKED RES-1006 guest opted out
+2026-12-10 17:48:48,793 INFO arc.e2e | screenshot 09_tab7_flow_pre_arrival
+2026-12-10 17:48:56,881 INFO arc.e2e | screenshot 10_tab7_flow_in_stay
+2026-12-10 17:49:04,987 INFO arc.e2e | screenshot 11_tab7_flow_guardrail
+2026-12-10 17:49:13,064 INFO arc.e2e | screenshot 12_tab7_flow_overall
+2026-12-10 17:49:13,114 INFO arc.e2e | E2E verification passed; screenshots in D:\Ramakrishna_D\Python\GitProjects\RAG_Agent\agents\Dynamic-Pre-Arrival_and_In-Stay-Ancillary-Revenue-Concierge_MCP-multi-agemt\outputs\screenshots
+2026-12-10 17:49:35,596 INFO arc.data | wrote 5000 training rows and 25 reservations to D:\Ramakrishna_D\Python\GitProjects\RAG_Agent\agents\Dynamic-Pre-Arrival_and_In-Stay-Ancillary-Revenue-Concierge_MCP-multi-agemt\data
+2026-12-10 17:49:35,805 INFO arc.assets | wrote assets/rooms/ocean_suite.png
+2026-12-10 17:49:35,824 INFO arc.assets | wrote assets/spa/couples_spa.png
+2026-12-10 17:49:35,843 INFO arc.assets | wrote assets/dining/chef_tasting.png
+2026-12-10 17:49:35,860 INFO arc.assets | wrote assets/rooms/late_checkout.png
+2026-12-10 17:49:35,877 INFO arc.assets | wrote assets/dining/breakfast.png
+2026-12-10 17:49:35,895 INFO arc.assets | wrote assets/cabana/pool_cabana.png
+2026-12-10 17:49:38,388 INFO arc.ml | ocean_suite_upgrade trained on cuda:0, AUC 0.707
+2026-12-10 17:49:38,579 INFO arc.ml | couples_spa_package trained on cuda:0, AUC 0.734
+2026-12-10 17:49:38,783 INFO arc.ml | chef_tasting_dinner trained on cuda:0, AUC 0.720
+2026-12-10 17:49:38,974 INFO arc.ml | late_checkout_4pm trained on cuda:0, AUC 0.708
+2026-12-10 17:50:01,627 INFO arc.api | API ready, LLM online=True
+2026-12-10 17:50:06,248 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:50:06,291 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:50:09,384 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:50:09,396 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:50:09,400 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:50:09,407 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:50:09,408 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:50:09,412 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:50:09,441 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:50:16,130 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:50:16,145 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:50:16,154 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:50:16,475 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 17:50:16,511 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 17:50:19,289 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 17:50:19,290 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 17:50:19,296 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 17:50:19,302 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 17:50:19,308 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 17:50:19,329 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 17:50:23,638 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 17:50:28,144 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 17:50:28,155 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 17:50:28,212 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1003
+2026-12-10 17:50:28,250 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1003
+2026-12-10 17:50:31,388 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1003
+2026-12-10 17:50:31,394 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10 17:50:31,399 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1003
+2026-12-10 17:50:31,403 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10 17:50:31,404 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:50:31,407 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1003
+2026-12-10 17:50:31,428 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1003
+2026-12-10 17:50:35,398 INFO arc.guardrail | FATIGUE_CAP_BLOCKED RES-1003 proactive_messages_sent=2 cap=2
+2026-12-10 17:50:35,407 INFO arc.e2e | API flows passed
+2026-12-10 17:50:44,243 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:50:44,274 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:50:47,311 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:50:47,318 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:50:47,324 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:50:47,327 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:50:47,328 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:50:47,331 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:50:47,353 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:50:53,901 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:50:53,914 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:50:53,925 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:51:01,175 INFO arc.e2e | screenshot 02_tab1_chat_flow1
+2026-12-10 17:51:01,267 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 17:51:01,296 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 17:51:04,223 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 17:51:04,225 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 17:51:04,234 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 17:51:04,241 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 17:51:04,244 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 17:51:04,259 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 17:51:08,501 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 17:51:10,981 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 17:51:10,991 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 17:51:18,283 INFO arc.e2e | screenshot 03_tab1_chat_flow2
+2026-12-10 17:51:23,694 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:51:23,732 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:51:26,983 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:51:26,992 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:51:26,996 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:51:26,999 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:51:27,000 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:51:27,003 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:51:27,030 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:51:36,497 INFO arc.e2e | screenshot 04_tab2_simulator
+2026-12-10 17:51:36,513 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:51:36,550 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:51:39,915 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:51:39,923 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:51:39,929 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:51:39,936 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:51:39,937 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:51:39,942 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:51:39,974 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:51:48,886 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:51:48,900 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:51:48,911 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:51:53,917 INFO arc.e2e | screenshot 05_tab3_guardrails
+2026-12-10 17:51:58,894 INFO arc.e2e | screenshot 06_tab5_pricing_lab
+2026-12-10 17:52:03,853 INFO arc.e2e | screenshot 07_tab4_trace
+2026-12-10 17:52:09,182 INFO arc.e2e | screenshot 08_tab6_gallery
+2026-12-10 17:52:15,462 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:52:15,523 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:52:18,618 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:52:18,627 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:52:18,632 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:52:18,638 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:52:18,639 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:52:18,645 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:52:18,678 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:52:25,126 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:52:25,143 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:52:25,164 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:52:25,191 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1004
+2026-12-10 17:52:25,254 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1004
+2026-12-10 17:52:28,444 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1004
+2026-12-10 17:52:28,450 INFO arc.guardrail | BUFFER_HOLDBACK RES-1004 spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10 17:52:28,456 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1004
+2026-12-10 17:52:28,462 INFO arc.guardrail | BUFFER_HOLDBACK RES-1004 ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10 17:52:28,464 INFO arc.guardrail | BUFFER_HOLDBACK RES-1004 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:52:28,471 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1004
+2026-12-10 17:52:28,507 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1004
+2026-12-10 17:52:37,561 INFO arc.guardrail | COUNTER_BELOW_FLOOR RES-1004 guest offered 85, countered at 115
+2026-12-10 17:52:40,046 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1004
+2026-12-10 17:52:40,063 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1004
+2026-12-10 17:52:40,073 INFO arc.gateway | mcp-pms.post_folio_charge RES-1004
+2026-12-10 17:52:40,088 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 17:52:40,141 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 17:52:43,270 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 17:52:43,271 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 17:52:43,282 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 17:52:43,290 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 17:52:43,297 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 17:52:43,325 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 17:52:48,573 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 17:52:51,070 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 17:52:51,082 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 17:52:51,100 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1005
+2026-12-10 17:52:51,153 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1005
+2026-12-10 17:52:56,808 INFO arc.guardrail | PERK_DEDUPLICATED RES-1005 late_checkout_4pm already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)
+2026-12-10 17:52:56,812 INFO arc.guardrail | PERK_DEDUPLICATED RES-1005 breakfast_buffet already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)
+2026-12-10 17:52:56,825 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1005
+2026-12-10 17:52:56,832 INFO arc.guardrail | BUFFER_HOLDBACK RES-1005 chef_table: available=2 total=10 held=1 sellable=1
+2026-12-10 17:52:56,841 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1005
+2026-12-10 17:52:56,875 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1005
+2026-12-10 17:53:01,681 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1005 local_time=21:30 scheduled for 08:05
+2026-12-10 17:53:06,498 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1005
+2026-12-10 17:53:06,518 INFO arc.gateway | mcp-pms.post_folio_charge RES-1005
+2026-12-10 17:53:06,540 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1003
+2026-12-10 17:53:06,602 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1003
+2026-12-10 17:53:09,854 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1003
+2026-12-10 17:53:09,866 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10 17:53:09,871 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1003
+2026-12-10 17:53:09,878 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10 17:53:09,879 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:53:09,885 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1003
+2026-12-10 17:53:09,922 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1003
+2026-12-10 17:53:15,930 INFO arc.guardrail | FATIGUE_CAP_BLOCKED RES-1003 proactive_messages_sent=2 cap=2
+2026-12-10 17:53:15,952 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1006
+2026-12-10 17:53:16,003 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1006
+2026-12-10 17:53:19,085 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1006
+2026-12-10 17:53:19,093 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10 17:53:19,099 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1006
+2026-12-10 17:53:19,106 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10 17:53:19,107 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:53:19,112 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1006
+2026-12-10 17:53:19,147 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1006
+2026-12-10 17:53:25,826 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1006
+2026-12-10 17:53:25,882 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1006
+2026-12-10 17:53:29,110 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1006
+2026-12-10 17:53:29,123 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10 17:53:29,129 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1006
+2026-12-10 17:53:29,137 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10 17:53:29,138 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:53:29,144 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1006
+2026-12-10 17:53:29,183 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1006
+2026-12-10 17:53:35,772 INFO arc.guardrail | OPT_OUT_BLOCKED RES-1006 guest opted out
+2026-12-10 17:53:48,535 INFO arc.e2e | screenshot 09_tab7_flow_pre_arrival
+2026-12-10 17:53:56,765 INFO arc.e2e | screenshot 10_tab7_flow_in_stay
+2026-12-10 17:54:05,047 INFO arc.e2e | screenshot 11_tab7_flow_guardrail
+2026-12-10 17:54:13,328 INFO arc.e2e | screenshot 12_tab7_flow_overall
+2026-12-10 17:54:13,395 INFO arc.e2e | E2E verification passed; screenshots in D:\Ramakrishna_D\Python\GitProjects\RAG_Agent\agents\Dynamic-Pre-Arrival_and_In-Stay-Ancillary-Revenue-Concierge_MCP-multi-agemt\outputs\screenshots
+2026-12-10 17:54:40,543 INFO arc.api | API ready, LLM online=True
+2026-12-10 17:54:46,585 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:54:46,643 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:54:49,850 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:54:49,853 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:54:49,856 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:54:49,860 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:54:49,860 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:54:49,862 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:54:49,883 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:54:56,259 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:54:56,266 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:54:56,272 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:54:56,563 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 17:54:56,598 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 17:54:59,834 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 17:54:59,834 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 17:54:59,837 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 17:54:59,841 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 17:54:59,844 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 17:54:59,858 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 17:55:06,289 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 17:55:08,746 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 17:55:08,752 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 17:55:08,793 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1003
+2026-12-10 17:55:08,821 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1003
+2026-12-10 17:55:12,195 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1003
+2026-12-10 17:55:12,199 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10 17:55:12,202 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1003
+2026-12-10 17:55:12,206 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10 17:55:12,206 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:55:12,210 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1003
+2026-12-10 17:55:12,233 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1003
+2026-12-10 17:55:16,129 INFO arc.guardrail | FATIGUE_CAP_BLOCKED RES-1003 proactive_messages_sent=2 cap=2
+2026-12-10 17:55:16,131 INFO arc.e2e | API flows passed
+2026-12-10 17:55:24,203 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:55:24,232 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:55:27,342 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:55:27,345 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:55:27,347 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:55:27,350 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:55:27,350 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:55:27,353 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:55:27,372 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:55:34,049 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:55:34,056 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:55:34,060 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:55:41,562 INFO arc.e2e | screenshot 02_tab1_chat_flow1
+2026-12-10 17:55:41,644 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 17:55:41,676 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 17:55:44,538 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 17:55:44,538 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 17:55:44,541 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 17:55:44,544 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 17:55:44,547 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 17:55:44,564 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 17:55:49,060 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 17:55:51,534 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 17:55:51,540 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 17:55:58,620 INFO arc.e2e | screenshot 03_tab1_chat_flow2
+2026-12-10 17:56:04,056 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:56:04,085 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:56:07,139 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:56:07,144 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:56:07,147 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:56:07,150 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:56:07,150 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:56:07,154 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:56:07,179 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:56:16,372 INFO arc.e2e | screenshot 04_tab2_simulator
+2026-12-10 17:56:16,410 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:56:16,464 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:56:19,716 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:56:19,722 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:56:19,727 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:56:19,733 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:56:19,734 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:56:19,739 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:56:19,775 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:56:28,184 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:56:28,195 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:56:28,204 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:56:33,170 INFO arc.e2e | screenshot 05_tab3_guardrails
+2026-12-10 17:56:38,146 INFO arc.e2e | screenshot 06_tab5_pricing_lab
+2026-12-10 17:56:43,038 INFO arc.e2e | screenshot 07_tab4_trace
+2026-12-10 17:56:48,352 INFO arc.e2e | screenshot 08_tab6_gallery
+2026-12-10 17:56:54,600 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:56:54,648 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:56:57,871 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:56:57,877 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:56:57,881 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:56:57,886 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:56:57,887 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:56:57,890 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:56:57,924 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:57:04,518 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:57:04,528 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:57:04,538 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:57:04,552 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1004
+2026-12-10 17:57:04,600 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1004
+2026-12-10 17:57:07,954 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1004
+2026-12-10 17:57:07,960 INFO arc.guardrail | BUFFER_HOLDBACK RES-1004 spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10 17:57:07,965 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1004
+2026-12-10 17:57:07,971 INFO arc.guardrail | BUFFER_HOLDBACK RES-1004 ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10 17:57:07,971 INFO arc.guardrail | BUFFER_HOLDBACK RES-1004 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:57:07,976 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1004
+2026-12-10 17:57:08,010 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1004
+2026-12-10 17:57:16,880 INFO arc.guardrail | COUNTER_BELOW_FLOOR RES-1004 guest offered 85, countered at 115
+2026-12-10 17:57:19,352 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1004
+2026-12-10 17:57:19,362 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1004
+2026-12-10 17:57:19,372 INFO arc.gateway | mcp-pms.post_folio_charge RES-1004
+2026-12-10 17:57:19,386 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 17:57:19,435 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 17:57:22,792 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 17:57:22,792 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 17:57:22,797 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 17:57:22,804 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 17:57:22,810 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 17:57:22,836 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 17:57:27,519 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 17:57:29,981 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 17:57:29,991 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 17:57:30,005 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1005
+2026-12-10 17:57:30,054 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1005
+2026-12-10 17:57:35,354 INFO arc.guardrail | PERK_DEDUPLICATED RES-1005 late_checkout_4pm already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)
+2026-12-10 17:57:35,355 INFO arc.guardrail | PERK_DEDUPLICATED RES-1005 breakfast_buffet already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)
+2026-12-10 17:57:35,360 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1005
+2026-12-10 17:57:35,366 INFO arc.guardrail | BUFFER_HOLDBACK RES-1005 chef_table: available=2 total=10 held=1 sellable=1
+2026-12-10 17:57:35,370 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1005
+2026-12-10 17:57:35,393 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1005
+2026-12-10 17:57:39,697 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1005 local_time=21:30 scheduled for 08:05
+2026-12-10 17:57:44,590 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1005
+2026-12-10 17:57:44,599 INFO arc.gateway | mcp-pms.post_folio_charge RES-1005
+2026-12-10 17:57:44,615 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1003
+2026-12-10 17:57:44,661 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1003
+2026-12-10 17:57:47,817 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1003
+2026-12-10 17:57:47,823 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10 17:57:47,827 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1003
+2026-12-10 17:57:47,832 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10 17:57:47,832 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:57:47,836 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1003
+2026-12-10 17:57:47,868 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1003
+2026-12-10 17:57:54,167 INFO arc.guardrail | FATIGUE_CAP_BLOCKED RES-1003 proactive_messages_sent=2 cap=2
+2026-12-10 17:57:54,184 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1006
+2026-12-10 17:57:54,233 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1006
+2026-12-10 17:57:57,645 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1006
+2026-12-10 17:57:57,652 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10 17:57:57,657 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1006
+2026-12-10 17:57:57,662 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10 17:57:57,663 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:57:57,666 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1006
+2026-12-10 17:57:57,703 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1006
+2026-12-10 17:58:04,358 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1006
+2026-12-10 17:58:04,411 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1006
+2026-12-10 17:58:07,854 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1006
+2026-12-10 17:58:07,860 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10 17:58:07,864 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1006
+2026-12-10 17:58:07,870 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10 17:58:07,871 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:58:07,876 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1006
+2026-12-10 17:58:07,909 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1006
+2026-12-10 17:58:13,902 INFO arc.guardrail | OPT_OUT_BLOCKED RES-1006 guest opted out
+2026-12-10 17:58:29,481 INFO arc.e2e | screenshot 09_tab7_flow_pre_arrival
+2026-12-10 17:58:37,707 INFO arc.e2e | screenshot 10_tab7_flow_in_stay
+2026-12-10 17:58:45,909 INFO arc.e2e | screenshot 11_tab7_flow_guardrail
+2026-12-10 17:58:54,202 INFO arc.e2e | screenshot 12_tab7_flow_overall
+2026-12-10 17:58:54,270 INFO arc.e2e | E2E verification passed; screenshots in D:\Ramakrishna_D\Python\GitProjects\RAG_Agent\agents\Dynamic-Pre-Arrival_and_In-Stay-Ancillary-Revenue-Concierge_MCP-multi-agemt\outputs\screenshots
+2026-12-10 17:59:18,895 INFO arc.api | API ready, LLM online=True
+2026-12-10 17:59:24,927 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 17:59:24,987 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 17:59:28,575 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 17:59:28,582 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 17:59:28,586 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 17:59:28,592 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 17:59:28,592 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:59:28,596 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 17:59:28,631 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 17:59:35,346 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 17:59:35,357 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 17:59:35,367 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 17:59:35,815 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 17:59:35,863 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 17:59:38,765 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 17:59:38,765 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 17:59:38,769 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 17:59:38,776 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 17:59:38,781 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 17:59:38,804 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 17:59:45,721 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 17:59:48,184 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 17:59:48,194 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 17:59:48,284 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1003
+2026-12-10 17:59:48,335 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1003
+2026-12-10 17:59:51,731 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1003
+2026-12-10 17:59:51,737 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10 17:59:51,742 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1003
+2026-12-10 17:59:51,748 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10 17:59:51,749 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 17:59:51,753 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1003
+2026-12-10 17:59:51,786 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1003
+2026-12-10 17:59:55,700 INFO arc.guardrail | FATIGUE_CAP_BLOCKED RES-1003 proactive_messages_sent=2 cap=2
+2026-12-10 17:59:55,705 INFO arc.e2e | API flows passed
+2026-12-10 18:00:07,289 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 18:00:07,341 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 18:00:10,520 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 18:00:10,525 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 18:00:10,530 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 18:00:10,535 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 18:00:10,536 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 18:00:10,540 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 18:00:10,582 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 18:00:17,303 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 18:00:17,308 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 18:00:17,314 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 18:00:24,827 INFO arc.e2e | screenshot 02_tab1_chat_flow1
+2026-12-10 18:00:24,945 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 18:00:24,997 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 18:00:27,989 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 18:00:27,990 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 18:00:27,993 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 18:00:27,999 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 18:00:28,004 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 18:00:28,029 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 18:00:32,313 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 18:00:34,812 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 18:00:34,821 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 18:00:42,108 INFO arc.e2e | screenshot 03_tab1_chat_flow2
+2026-12-10 18:00:47,627 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 18:00:47,675 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 18:00:50,851 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 18:00:50,854 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 18:00:50,856 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 18:00:50,860 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 18:00:50,860 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 18:00:50,863 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 18:00:50,885 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 18:00:59,809 INFO arc.e2e | screenshot 04_tab2_simulator
+2026-12-10 18:00:59,822 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 18:00:59,863 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 18:01:03,163 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 18:01:03,167 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 18:01:03,169 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 18:01:03,172 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 18:01:03,172 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 18:01:03,175 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 18:01:03,196 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 18:01:11,668 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 18:01:11,673 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 18:01:11,678 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 18:01:16,543 INFO arc.e2e | screenshot 05_tab3_guardrails
+2026-12-10 18:01:21,392 INFO arc.e2e | screenshot 06_tab5_pricing_lab
+2026-12-10 18:01:26,221 INFO arc.e2e | screenshot 07_tab4_trace
+2026-12-10 18:01:31,285 INFO arc.e2e | screenshot 08_tab6_gallery
+2026-12-10 18:01:37,072 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1001
+2026-12-10 18:01:37,100 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1001
+2026-12-10 18:01:39,993 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1001
+2026-12-10 18:01:39,996 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10 18:01:39,999 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1001
+2026-12-10 18:01:40,002 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10 18:01:40,003 INFO arc.guardrail | BUFFER_HOLDBACK RES-1001 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 18:01:40,005 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1001
+2026-12-10 18:01:40,027 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1001
+2026-12-10 18:01:46,627 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1001
+2026-12-10 18:01:46,632 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1001
+2026-12-10 18:01:46,637 INFO arc.gateway | mcp-pms.post_folio_charge RES-1001
+2026-12-10 18:01:46,645 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1004
+2026-12-10 18:01:46,681 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1004
+2026-12-10 18:01:49,767 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1004
+2026-12-10 18:01:49,771 INFO arc.guardrail | BUFFER_HOLDBACK RES-1004 spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10 18:01:49,773 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1004
+2026-12-10 18:01:49,776 INFO arc.guardrail | BUFFER_HOLDBACK RES-1004 ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10 18:01:49,777 INFO arc.guardrail | BUFFER_HOLDBACK RES-1004 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 18:01:49,779 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1004
+2026-12-10 18:01:49,799 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1004
+2026-12-10 18:01:58,330 INFO arc.guardrail | COUNTER_BELOW_FLOOR RES-1004 guest offered 85, countered at 115
+2026-12-10 18:02:00,756 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1004
+2026-12-10 18:02:00,761 INFO arc.gateway | mcp-pms.upgrade_room_assignment RES-1004
+2026-12-10 18:02:00,767 INFO arc.gateway | mcp-pms.post_folio_charge RES-1004
+2026-12-10 18:02:00,775 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1002
+2026-12-10 18:02:00,805 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1002
+2026-12-10 18:02:03,848 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10 18:02:03,848 INFO arc.guardrail | PERK_DEDUPLICATED RES-1002 breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)
+2026-12-10 18:02:03,851 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1002
+2026-12-10 18:02:03,854 INFO arc.guardrail | BUFFER_HOLDBACK RES-1002 chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10 18:02:03,856 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1002
+2026-12-10 18:02:03,871 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1002
+2026-12-10 18:02:08,841 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1002 local_time=22:15 scheduled for 08:05
+2026-12-10 18:02:11,198 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1002
+2026-12-10 18:02:11,203 INFO arc.gateway | mcp-pms.post_folio_charge RES-1002
+2026-12-10 18:02:11,213 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1005
+2026-12-10 18:02:11,244 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1005
+2026-12-10 18:02:16,348 INFO arc.guardrail | PERK_DEDUPLICATED RES-1005 late_checkout_4pm already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)
+2026-12-10 18:02:16,348 INFO arc.guardrail | PERK_DEDUPLICATED RES-1005 breakfast_buffet already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)
+2026-12-10 18:02:16,350 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1005
+2026-12-10 18:02:16,353 INFO arc.guardrail | BUFFER_HOLDBACK RES-1005 chef_table: available=2 total=10 held=1 sellable=1
+2026-12-10 18:02:16,356 INFO arc.gateway | mcp-pos-spa.get_dining_availability RES-1005
+2026-12-10 18:02:16,371 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1005
+2026-12-10 18:02:20,806 INFO arc.guardrail | QUIET_HOURS_DEFERRED RES-1005 local_time=21:30 scheduled for 08:05
+2026-12-10 18:02:25,690 INFO arc.gateway | mcp-pos-spa.book_ancillary_slot RES-1005
+2026-12-10 18:02:25,694 INFO arc.gateway | mcp-pms.post_folio_charge RES-1005
+2026-12-10 18:02:25,705 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1003
+2026-12-10 18:02:25,732 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1003
+2026-12-10 18:02:29,011 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1003
+2026-12-10 18:02:29,014 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10 18:02:29,017 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1003
+2026-12-10 18:02:29,020 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10 18:02:29,020 INFO arc.guardrail | BUFFER_HOLDBACK RES-1003 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 18:02:29,022 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1003
+2026-12-10 18:02:29,046 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1003
+2026-12-10 18:02:35,122 INFO arc.guardrail | FATIGUE_CAP_BLOCKED RES-1003 proactive_messages_sent=2 cap=2
+2026-12-10 18:02:35,132 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1006
+2026-12-10 18:02:35,161 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1006
+2026-12-10 18:02:38,430 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1006
+2026-12-10 18:02:38,434 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10 18:02:38,436 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1006
+2026-12-10 18:02:38,439 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10 18:02:38,440 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 18:02:38,443 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1006
+2026-12-10 18:02:38,463 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1006
+2026-12-10 18:02:44,991 INFO arc.gateway | mcp-pms.get_guest_reservation RES-1006
+2026-12-10 18:02:45,030 INFO arc.gateway | mcp-pricing-ml.score_propensity RES-1006
+2026-12-10 18:02:48,545 INFO arc.gateway | mcp-pms.check_complimentary_perks RES-1006
+2026-12-10 18:02:48,548 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10 18:02:48,551 INFO arc.gateway | mcp-pos-spa.get_spa_availability RES-1006
+2026-12-10 18:02:48,553 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10 18:02:48,554 INFO arc.guardrail | BUFFER_HOLDBACK RES-1006 late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10 18:02:48,556 INFO arc.gateway | mcp-pms.get_available_upgrades RES-1006
+2026-12-10 18:02:48,579 INFO arc.gateway | mcp-pricing-ml.optimize_bundle_price RES-1006
+2026-12-10 18:02:55,106 INFO arc.guardrail | OPT_OUT_BLOCKED RES-1006 guest opted out
+2026-12-10 18:03:10,451 INFO arc.e2e | screenshot 09_tab7_flow_pre_arrival
+2026-12-10 18:03:18,586 INFO arc.e2e | screenshot 10_tab7_flow_in_stay
+2026-12-10 18:03:26,751 INFO arc.e2e | screenshot 11_tab7_flow_guardrail
+2026-12-10 18:03:34,887 INFO arc.e2e | screenshot 12_tab7_flow_overall
+2026-12-10 18:03:34,934 INFO arc.e2e | E2E verification passed; screenshots in D:\Ramakrishna_D\Python\GitProjects\RAG_Agent\agents\Dynamic-Pre-Arrival_and_In-Stay-Ancillary-Revenue-Concierge_MCP-multi-agemt\outputs\screenshots

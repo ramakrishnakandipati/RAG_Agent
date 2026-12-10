@@ -1,7 +1,6 @@
-"""Six-tab command center. Talks to the Flask API only."""
+"""Seven-tab command center. Talks to the Flask API only."""
 from __future__ import annotations
 
-import json
 import os
 from pathlib import Path
 
@@ -10,6 +9,8 @@ import plotly.graph_objects as go
 import requests
 import streamlit as st
 import streamlit.components.v1 as components
+
+import flows_tab
 
 API = os.getenv("ARC_API_URL", f"http://127.0.0.1:{os.getenv('ARC_API_PORT', '5000')}")
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600"]
@@ -98,7 +99,7 @@ if "error" in st.session_state:
     st.error(st.session_state.pop("error"))
 
 tabs = st.tabs(["💬 Concierge Chat", "🎛️ Simulator", "🛡️ Guardrails", "🔍 Execution Trace",
-                "📈 Pricing Lab", "📂 Outputs Gallery"])
+                "📈 Pricing Lab", "📂 Outputs Gallery", "🔁 End-to-End Flows"])
 
 with tabs[0]:
     left, right = st.columns(2)
@@ -257,3 +258,6 @@ with tabs[5]:
         columns[i % 2].image(path, caption=Path(path).name, width="stretch")
     st.subheader("Training metrics")
     st.json(summary["ml_metrics"] or {}, expanded=False)
+
+with tabs[6]:
+    flows_tab.render(api, safely)

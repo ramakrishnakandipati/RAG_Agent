@@ -1,20 +1,22 @@
 {
-  "generated_at": "2026-12-10T22:29:56.800093+00:00",
+  "generated_at": "2026-12-10T22:49:54.749784+00:00",
   "charts": [
     {
       "chart": "dynamic_bundle_margin_surface.png",
       "engine": "qwen3-vl-30b-a3b-instruct",
       "title_seen": "Expected margin per offer, Rainy-Day Retreat (floor $95)",
       "readable": true,
-      "key_observation": "The expected margin increases with both higher occupancy rates and greater discounts/bundle prices.",
-      "issues": []
+      "key_observation": "The expected margin increases with both higher occupancy rates and larger discounts/bundle prices.",
+      "issues": [
+        "The x-axis label 'Discount / bundle price' is partially cut off at the bottom of the chart."
+      ]
     },
     {
       "chart": "propensity_roc_curves.png",
       "engine": "qwen3-vl-30b-a3b-instruct",
       "title_seen": "Propensity ROC curves (hold-out set, synthetic data)",
       "readable": true,
-      "key_observation": "The 'Ocean Suite Upgrade' model has the highest AUC of 0.707 among all models, indicating it is the best performer in distinguishing between positive and negative cases.",
+      "key_observation": "The 'Ocean Suite Upgrade' model has the highest AUC of 0.707 among all models, indicating it is the best performing classifier.",
       "issues": []
     },
     {
@@ -22,20 +24,16 @@
       "engine": "qwen3-vl-30b-a3b-instruct",
       "title_seen": "Predicted conversion at 20% off, by weather",
       "readable": true,
-      "key_observation": "The probability of acceptance increases with precipitation; 'Heavy Rain' has the highest conversion rates for all four offers.",
-      "issues": [
-        "None"
-      ]
+      "key_observation": "The probability of acceptance increases with precipitation: Sunny (43-77%), Cloudy (45-71%), Rain (52-85%), Heavy Rain (54-86%).",
+      "issues": []
     },
     {
       "chart": "xgb_feature_importance.png",
       "engine": "qwen3-vl-30b-a3b-instruct",
       "title_seen": "XGBoost feature importance (top 6 per model)",
       "readable": true,
-      "key_observation": "The 'discount_pct' feature is the most important across all four models shown in the chart.",
-      "issues": [
-        "No major issues. All text, including titles and axis labels, is legible. The bars are clearly separated, and there are no overlaps or clipped elements."
-      ]
+      "key_observation": "The 'discount_pct' feature is consistently the most important across all four models shown in the subplots.",
+      "issues": []
     }
   ]
 }

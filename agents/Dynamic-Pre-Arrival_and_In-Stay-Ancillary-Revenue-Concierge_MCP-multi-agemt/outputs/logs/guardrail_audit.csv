@@ -23,3 +23,264 @@ timestamp,event,reservation_id,guardrail,detail
 2026-12-10T17:31:40,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
 2026-12-10T17:31:40,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
 2026-12-10T17:31:40,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:38:40,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:38:40,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:38:40,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:38:49,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T17:38:49,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T17:38:49,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T17:38:54,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T17:39:02,BUFFER_HOLDBACK,RES-1003,inventory_buffer,spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10T17:39:02,BUFFER_HOLDBACK,RES-1003,inventory_buffer,ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10T17:39:02,BUFFER_HOLDBACK,RES-1003,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:39:06,FATIGUE_CAP_BLOCKED,RES-1003,fatigue_cap,proactive_messages_sent=2 cap=2
+2026-12-10T17:39:17,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:39:17,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:39:17,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:39:34,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T17:39:34,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T17:39:34,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T17:39:38,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T17:39:56,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:39:56,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:39:56,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:40:09,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:40:09,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:40:09,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:40:46,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:40:46,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:40:46,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:40:56,BUFFER_HOLDBACK,RES-1004,inventory_buffer,spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10T17:40:56,BUFFER_HOLDBACK,RES-1004,inventory_buffer,ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10T17:40:56,BUFFER_HOLDBACK,RES-1004,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:41:04,COUNTER_BELOW_FLOOR,RES-1004,margin_floor,"guest offered 85, countered at 115"
+2026-12-10T17:41:10,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T17:41:10,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T17:41:10,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T17:41:14,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T17:41:20,PERK_DEDUPLICATED,RES-1005,perk_deduplication,"late_checkout_4pm already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)"
+2026-12-10T17:41:20,PERK_DEDUPLICATED,RES-1005,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)"
+2026-12-10T17:41:20,BUFFER_HOLDBACK,RES-1005,inventory_buffer,chef_table: available=2 total=10 held=1 sellable=1
+2026-12-10T17:41:26,QUIET_HOURS_DEFERRED,RES-1005,quiet_hours,local_time=21:30 scheduled for 08:05
+2026-12-10T17:41:34,BUFFER_HOLDBACK,RES-1003,inventory_buffer,spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10T17:41:34,BUFFER_HOLDBACK,RES-1003,inventory_buffer,ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10T17:41:34,BUFFER_HOLDBACK,RES-1003,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:41:38,FATIGUE_CAP_BLOCKED,RES-1003,fatigue_cap,proactive_messages_sent=2 cap=2
+2026-12-10T17:41:44,BUFFER_HOLDBACK,RES-1006,inventory_buffer,spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10T17:41:44,BUFFER_HOLDBACK,RES-1006,inventory_buffer,ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10T17:41:44,BUFFER_HOLDBACK,RES-1006,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:41:54,BUFFER_HOLDBACK,RES-1006,inventory_buffer,spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10T17:41:54,BUFFER_HOLDBACK,RES-1006,inventory_buffer,ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10T17:41:54,BUFFER_HOLDBACK,RES-1006,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:41:58,OPT_OUT_BLOCKED,RES-1006,consent,guest opted out
+2026-12-10T17:43:36,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:43:36,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:43:36,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:43:46,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T17:43:46,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T17:43:46,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T17:43:51,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T17:43:59,BUFFER_HOLDBACK,RES-1003,inventory_buffer,spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10T17:43:59,BUFFER_HOLDBACK,RES-1003,inventory_buffer,ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10T17:43:59,BUFFER_HOLDBACK,RES-1003,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:44:03,FATIGUE_CAP_BLOCKED,RES-1003,fatigue_cap,proactive_messages_sent=2 cap=2
+2026-12-10T17:45:11,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:45:11,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:45:11,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:45:21,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T17:45:21,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T17:45:21,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T17:45:26,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T17:45:33,BUFFER_HOLDBACK,RES-1003,inventory_buffer,spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10T17:45:33,BUFFER_HOLDBACK,RES-1003,inventory_buffer,ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10T17:45:33,BUFFER_HOLDBACK,RES-1003,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:45:37,FATIGUE_CAP_BLOCKED,RES-1003,fatigue_cap,proactive_messages_sent=2 cap=2
+2026-12-10T17:45:49,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:45:49,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:45:49,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:46:06,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T17:46:06,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T17:46:06,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T17:46:10,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T17:46:28,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:46:28,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:46:28,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:46:40,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:46:40,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:46:40,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:47:18,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:47:18,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:47:18,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:47:28,BUFFER_HOLDBACK,RES-1004,inventory_buffer,spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10T17:47:28,BUFFER_HOLDBACK,RES-1004,inventory_buffer,ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10T17:47:28,BUFFER_HOLDBACK,RES-1004,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:47:36,COUNTER_BELOW_FLOOR,RES-1004,margin_floor,"guest offered 85, countered at 115"
+2026-12-10T17:47:42,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T17:47:42,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T17:47:42,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T17:47:47,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T17:47:54,PERK_DEDUPLICATED,RES-1005,perk_deduplication,"late_checkout_4pm already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)"
+2026-12-10T17:47:54,PERK_DEDUPLICATED,RES-1005,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)"
+2026-12-10T17:47:54,BUFFER_HOLDBACK,RES-1005,inventory_buffer,chef_table: available=2 total=10 held=1 sellable=1
+2026-12-10T17:47:59,QUIET_HOURS_DEFERRED,RES-1005,quiet_hours,local_time=21:30 scheduled for 08:05
+2026-12-10T17:48:07,BUFFER_HOLDBACK,RES-1003,inventory_buffer,spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10T17:48:07,BUFFER_HOLDBACK,RES-1003,inventory_buffer,ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10T17:48:07,BUFFER_HOLDBACK,RES-1003,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:48:13,FATIGUE_CAP_BLOCKED,RES-1003,fatigue_cap,proactive_messages_sent=2 cap=2
+2026-12-10T17:48:17,BUFFER_HOLDBACK,RES-1006,inventory_buffer,spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10T17:48:17,BUFFER_HOLDBACK,RES-1006,inventory_buffer,ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10T17:48:17,BUFFER_HOLDBACK,RES-1006,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:48:27,BUFFER_HOLDBACK,RES-1006,inventory_buffer,spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10T17:48:27,BUFFER_HOLDBACK,RES-1006,inventory_buffer,ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10T17:48:27,BUFFER_HOLDBACK,RES-1006,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:48:33,OPT_OUT_BLOCKED,RES-1006,consent,guest opted out
+2026-12-10T17:50:09,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:50:09,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:50:09,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:50:19,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T17:50:19,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T17:50:19,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T17:50:23,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T17:50:31,BUFFER_HOLDBACK,RES-1003,inventory_buffer,spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10T17:50:31,BUFFER_HOLDBACK,RES-1003,inventory_buffer,ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10T17:50:31,BUFFER_HOLDBACK,RES-1003,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:50:35,FATIGUE_CAP_BLOCKED,RES-1003,fatigue_cap,proactive_messages_sent=2 cap=2
+2026-12-10T17:50:47,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:50:47,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:50:47,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:51:04,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T17:51:04,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T17:51:04,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T17:51:08,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T17:51:26,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:51:26,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:51:27,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:51:39,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:51:39,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:51:39,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:52:18,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:52:18,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:52:18,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:52:28,BUFFER_HOLDBACK,RES-1004,inventory_buffer,spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10T17:52:28,BUFFER_HOLDBACK,RES-1004,inventory_buffer,ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10T17:52:28,BUFFER_HOLDBACK,RES-1004,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:52:37,COUNTER_BELOW_FLOOR,RES-1004,margin_floor,"guest offered 85, countered at 115"
+2026-12-10T17:52:43,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T17:52:43,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T17:52:43,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T17:52:48,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T17:52:56,PERK_DEDUPLICATED,RES-1005,perk_deduplication,"late_checkout_4pm already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)"
+2026-12-10T17:52:56,PERK_DEDUPLICATED,RES-1005,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)"
+2026-12-10T17:52:56,BUFFER_HOLDBACK,RES-1005,inventory_buffer,chef_table: available=2 total=10 held=1 sellable=1
+2026-12-10T17:53:01,QUIET_HOURS_DEFERRED,RES-1005,quiet_hours,local_time=21:30 scheduled for 08:05
+2026-12-10T17:53:09,BUFFER_HOLDBACK,RES-1003,inventory_buffer,spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10T17:53:09,BUFFER_HOLDBACK,RES-1003,inventory_buffer,ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10T17:53:09,BUFFER_HOLDBACK,RES-1003,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:53:15,FATIGUE_CAP_BLOCKED,RES-1003,fatigue_cap,proactive_messages_sent=2 cap=2
+2026-12-10T17:53:19,BUFFER_HOLDBACK,RES-1006,inventory_buffer,spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10T17:53:19,BUFFER_HOLDBACK,RES-1006,inventory_buffer,ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10T17:53:19,BUFFER_HOLDBACK,RES-1006,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:53:29,BUFFER_HOLDBACK,RES-1006,inventory_buffer,spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10T17:53:29,BUFFER_HOLDBACK,RES-1006,inventory_buffer,ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10T17:53:29,BUFFER_HOLDBACK,RES-1006,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:53:35,OPT_OUT_BLOCKED,RES-1006,consent,guest opted out
+2026-12-10T17:54:49,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:54:49,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:54:49,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:54:59,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T17:54:59,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T17:54:59,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T17:55:06,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T17:55:12,BUFFER_HOLDBACK,RES-1003,inventory_buffer,spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10T17:55:12,BUFFER_HOLDBACK,RES-1003,inventory_buffer,ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10T17:55:12,BUFFER_HOLDBACK,RES-1003,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:55:16,FATIGUE_CAP_BLOCKED,RES-1003,fatigue_cap,proactive_messages_sent=2 cap=2
+2026-12-10T17:55:27,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:55:27,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:55:27,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:55:44,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T17:55:44,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T17:55:44,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T17:55:49,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T17:56:07,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:56:07,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:56:07,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:56:19,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:56:19,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:56:19,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:56:57,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:56:57,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:56:57,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:57:07,BUFFER_HOLDBACK,RES-1004,inventory_buffer,spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10T17:57:07,BUFFER_HOLDBACK,RES-1004,inventory_buffer,ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10T17:57:07,BUFFER_HOLDBACK,RES-1004,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:57:16,COUNTER_BELOW_FLOOR,RES-1004,margin_floor,"guest offered 85, countered at 115"
+2026-12-10T17:57:22,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T17:57:22,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T17:57:22,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T17:57:27,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T17:57:35,PERK_DEDUPLICATED,RES-1005,perk_deduplication,"late_checkout_4pm already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)"
+2026-12-10T17:57:35,PERK_DEDUPLICATED,RES-1005,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)"
+2026-12-10T17:57:35,BUFFER_HOLDBACK,RES-1005,inventory_buffer,chef_table: available=2 total=10 held=1 sellable=1
+2026-12-10T17:57:39,QUIET_HOURS_DEFERRED,RES-1005,quiet_hours,local_time=21:30 scheduled for 08:05
+2026-12-10T17:57:47,BUFFER_HOLDBACK,RES-1003,inventory_buffer,spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10T17:57:47,BUFFER_HOLDBACK,RES-1003,inventory_buffer,ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10T17:57:47,BUFFER_HOLDBACK,RES-1003,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:57:54,FATIGUE_CAP_BLOCKED,RES-1003,fatigue_cap,proactive_messages_sent=2 cap=2
+2026-12-10T17:57:57,BUFFER_HOLDBACK,RES-1006,inventory_buffer,spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10T17:57:57,BUFFER_HOLDBACK,RES-1006,inventory_buffer,ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10T17:57:57,BUFFER_HOLDBACK,RES-1006,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:58:07,BUFFER_HOLDBACK,RES-1006,inventory_buffer,spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10T17:58:07,BUFFER_HOLDBACK,RES-1006,inventory_buffer,ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10T17:58:07,BUFFER_HOLDBACK,RES-1006,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:58:13,OPT_OUT_BLOCKED,RES-1006,consent,guest opted out
+2026-12-10T17:59:28,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T17:59:28,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T17:59:28,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:59:38,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T17:59:38,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T17:59:38,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T17:59:45,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T17:59:51,BUFFER_HOLDBACK,RES-1003,inventory_buffer,spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10T17:59:51,BUFFER_HOLDBACK,RES-1003,inventory_buffer,ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10T17:59:51,BUFFER_HOLDBACK,RES-1003,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T17:59:55,FATIGUE_CAP_BLOCKED,RES-1003,fatigue_cap,proactive_messages_sent=2 cap=2
+2026-12-10T18:00:10,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T18:00:10,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T18:00:10,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T18:00:27,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T18:00:27,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T18:00:27,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T18:00:32,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T18:00:50,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T18:00:50,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T18:00:50,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T18:01:03,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T18:01:03,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T18:01:03,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T18:01:39,BUFFER_HOLDBACK,RES-1001,inventory_buffer,spa_couples: available=4 total=8 held=1 sellable=3
+2026-12-10T18:01:40,BUFFER_HOLDBACK,RES-1001,inventory_buffer,ocean_suite: available=6 total=20 held=2 sellable=4
+2026-12-10T18:01:40,BUFFER_HOLDBACK,RES-1001,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T18:01:49,BUFFER_HOLDBACK,RES-1004,inventory_buffer,spa_couples: available=3 total=8 held=1 sellable=2
+2026-12-10T18:01:49,BUFFER_HOLDBACK,RES-1004,inventory_buffer,ocean_suite: available=5 total=20 held=2 sellable=3
+2026-12-10T18:01:49,BUFFER_HOLDBACK,RES-1004,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T18:01:58,COUNTER_BELOW_FLOOR,RES-1004,margin_floor,"guest offered 85, countered at 115"
+2026-12-10T18:02:03,PERK_DEDUPLICATED,RES-1002,perk_deduplication,late_checkout_4pm already included (loyalty_tier=Platinum)
+2026-12-10T18:02:03,PERK_DEDUPLICATED,RES-1002,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Platinum, rate_code=BB_INCL)"
+2026-12-10T18:02:03,BUFFER_HOLDBACK,RES-1002,inventory_buffer,chef_table: available=3 total=10 held=1 sellable=2
+2026-12-10T18:02:08,QUIET_HOURS_DEFERRED,RES-1002,quiet_hours,local_time=22:15 scheduled for 08:05
+2026-12-10T18:02:16,PERK_DEDUPLICATED,RES-1005,perk_deduplication,"late_checkout_4pm already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)"
+2026-12-10T18:02:16,PERK_DEDUPLICATED,RES-1005,perk_deduplication,"breakfast_buffet already included (loyalty_tier=Diamond, rate_code=EXEC_CLUB)"
+2026-12-10T18:02:16,BUFFER_HOLDBACK,RES-1005,inventory_buffer,chef_table: available=2 total=10 held=1 sellable=1
+2026-12-10T18:02:20,QUIET_HOURS_DEFERRED,RES-1005,quiet_hours,local_time=21:30 scheduled for 08:05
+2026-12-10T18:02:29,BUFFER_HOLDBACK,RES-1003,inventory_buffer,spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10T18:02:29,BUFFER_HOLDBACK,RES-1003,inventory_buffer,ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10T18:02:29,BUFFER_HOLDBACK,RES-1003,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T18:02:35,FATIGUE_CAP_BLOCKED,RES-1003,fatigue_cap,proactive_messages_sent=2 cap=2
+2026-12-10T18:02:38,BUFFER_HOLDBACK,RES-1006,inventory_buffer,spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10T18:02:38,BUFFER_HOLDBACK,RES-1006,inventory_buffer,ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10T18:02:38,BUFFER_HOLDBACK,RES-1006,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T18:02:48,BUFFER_HOLDBACK,RES-1006,inventory_buffer,spa_couples: available=2 total=8 held=1 sellable=1
+2026-12-10T18:02:48,BUFFER_HOLDBACK,RES-1006,inventory_buffer,ocean_suite: available=4 total=20 held=2 sellable=2
+2026-12-10T18:02:48,BUFFER_HOLDBACK,RES-1006,inventory_buffer,late_checkout: available=18 total=30 held=3 sellable=15
+2026-12-10T18:02:55,OPT_OUT_BLOCKED,RES-1006,consent,guest opted out

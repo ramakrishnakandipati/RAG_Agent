@@ -18,6 +18,7 @@ lock = threading.RLock()
 reservations: dict[str, dict[str, Any]] = {}
 inventory: dict[str, dict[str, int]] = {}
 bookings: set[tuple[str, str]] = set()
+session_events: list[str] = []   # guardrail events since start-up
 
 
 def reset() -> None:
@@ -60,6 +61,7 @@ def audit(event: str, reservation_id: str, guardrail: str, detail: str) -> dict[
             if new:
                 writer.writeheader()
             writer.writerow(row)
+        session_events.append(event)
     config.get_logger("guardrail").info("%s %s %s", event, reservation_id, detail)
     return row
 

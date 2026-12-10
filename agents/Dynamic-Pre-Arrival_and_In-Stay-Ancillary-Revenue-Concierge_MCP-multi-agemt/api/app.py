@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from flasgger import Swagger  # noqa: E402
 from flask import Flask, jsonify, request  # noqa: E402
 
-from agents import config, llm  # noqa: E402
+from agents import config, flows, llm  # noqa: E402
 from agents.graph import Concierge  # noqa: E402
 from data import synthetic_generator as gen  # noqa: E402
 from mcp_servers import gateway, store  # noqa: E402
@@ -176,6 +176,24 @@ def create_app() -> Flask:
         body = request.get_json(silent=True) or {}
         concierge.reset(_rid(body) if body.get("reservation_id") else None)
         return jsonify(reset=body.get("reservation_id") or "all")
+
+    @app.get("/api/v1/flows")
+    def last_flows():
+        """Metrics from the most recent end-to-end flow run.
+        ---
+        responses: {200: {description: Flow report, or null if none has run}}
+        """
+        return jsonify(report=flows.load())
+
+    @app.post("/api/v1/flows/run")
+    def run_flows():
+        """Reset demo state, then run every end-to-end example with per-stage and overall metrics.
+        ---
+        responses: {200: {description: Flow report}}
+        """
+        report = flows.run_all(concierge)
+        visualizations.export()
+        return jsonify(report=report)
 
     @app.post("/api/v1/pricing/curve")
     def pricing_curve():
