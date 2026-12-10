@@ -81,6 +81,22 @@ Turn on **Deterministic fallback mode** in the UI sidebar, send `"fallback_mode"
 `VLM_FALLBACK=1`. The SMS is then a template, labelled as such, and replies are parsed by strict
 keywords. With fallback off and the server down, triggers return HTTP 503.
 
+## Chat tab
+
+Tab 7 (**Chat**) runs the whole flow by conversation. Lines starting with `/` are operator commands;
+anything else is sent as the guest's SMS.
+
+| Step | Type |
+|---|---|
+| Find and select a guest | `/guests`, then `/guest RES-10005` |
+| Send the offer | `/prearrival sunny` (or `rainy`, `conference`); in-house: `/instay clean` (or `rain`, `late`) |
+| Reply as the guest | `What time does it start?`, then `YES` or `No thanks` |
+| Check the result | `/folio`, `/trace` (stage metrics), `/metrics` (overall) |
+
+Buttons under the conversation suggest the next step; `/help` lists the commands and `/clear` resets the chat.
+
+![Chat tab running one offer end to end](outputs/screens/tab7_chat.png)
+
 ## Presentation
 
 [`presentation/`](presentation/) holds the slide deck

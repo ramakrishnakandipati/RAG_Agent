@@ -226,6 +226,35 @@ def test_example_flows_reach_their_expected_status(client):
     assert [(r["example"].key, r["status"]) for r in results] == [(x.key, x.expected) for x in flows.EXAMPLES]
 
 
+def test_chat_covers_the_whole_flow(client):
+    from ui import chat, flows
+
+    def api(method, path, **kwargs):
+        response = client.open(path, method=method, json=kwargs.get("json"))
+        if response.status_code >= 300:
+            raise RuntimeError(response.get_json()["error"])
+        return response.get_json()
+
+    session: dict = {}
+
+    def say(line):
+        return " ".join(m["text"] for m in chat.handle(api, session, line, True))
+
+    assert "Select a guest first" in say("YES")
+    assert "unknown reservation" in say("/guest RES-99999") and "res_id" not in session
+    res_id = flows.pick_guest(api, flows.EXAMPLES[0])
+    assert res_id in say(f"/guest {res_id}")
+    assert "No offer is waiting" in say("YES")
+    assert "Offer dispatched" in say("/prearrival sunny")
+    assert "offer status **SENT**" in say("What time does it start?")
+    assert "Flow complete" in say("YES")
+    assert len(folio(client, res_id)) == 1
+    assert "total $" in say("/folio") and "Latest execution" in say("/trace") and "Overall" in say("/metrics")
+    assert "Blocked by the guardrail" in say("/prearrival")
+    assert "triggers need a IN_HOUSE" in say("/instay rain")
+    assert "Unknown command" in say("/bogus")
+
+
 @pytest.mark.skipif(os.environ.get("UPSELL_LIVE_VLM") != "1", reason="set UPSELL_LIVE_VLM=1 to call the model")
 def test_live_vlm(client):
     offer = client.post(PRE, json={"reservation_id": "RES-10010", "weather_override": "SUNNY",

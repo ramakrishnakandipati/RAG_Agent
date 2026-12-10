@@ -1,4 +1,4 @@
-"""Screenshot Swagger UI and the six Streamlit tabs into outputs/screens/.
+"""Screenshot Swagger UI and the seven Streamlit tabs into outputs/screens/.
 
 Needs the API and UI running, plus: playwright install chromium
 
@@ -21,6 +21,7 @@ TABS = [("1 · Concierge Simulator", "tab1_simulator"), ("2 · In-Stay Triggers"
         ("3 · Trace Inspector", "tab3_traces"), ("4 · Pricing Lab", "tab4_pricing_lab"),
         ("5 · Revenue Dashboard", "tab5_revenue")]
 FLOW_TAB = "6 · End-to-End Flows"
+CHAT_TAB = "7 · Chat"
 FLOW_VIEWS = [("Pre-arrival flow", "tab6_flow_pre_arrival"), ("In-stay flow", "tab6_flow_in_stay"),
               ("Guardrail stops", "tab6_flow_guardrail"), ("Overall metrics", "tab6_flow_overall")]
 
@@ -68,6 +69,20 @@ def interact(page: Page) -> None:
     shot(page, "tab2_in_stay_offer")
 
 
+def chat_walkthrough(page: Page) -> None:
+    """Drive one offer through the chat tab with its suggestion buttons and input box."""
+    open_tab(page, CHAT_TAB)
+    box = page.get_by_placeholder("Type /help")
+    for line, wait_for in (("/guest RES-10005", "Selected"), ("/prearrival sunny", "SMS to guest"),
+                           ("What time does it start?", "offer status SENT"), ("YES", "Flow complete")):
+        box.fill(line)
+        box.press("Enter")
+        page.get_by_text(wait_for).last.wait_for(timeout=360_000)
+        settle(page)
+    open_tab(page, CHAT_TAB)
+    shot(page, "tab7_chat")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-flow", action="store_true", help="run offers, replies and the example flows")
@@ -96,6 +111,11 @@ def main() -> None:
         for label, name in FLOW_VIEWS:
             open_tab(page, label)
             shot(page, name)
+        if args.run_flow:
+            chat_walkthrough(page)
+        else:
+            open_tab(page, CHAT_TAB)
+            shot(page, "tab7_chat")
         browser.close()
 
 
