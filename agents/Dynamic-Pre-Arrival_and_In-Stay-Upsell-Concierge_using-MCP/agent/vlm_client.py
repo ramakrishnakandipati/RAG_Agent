@@ -70,6 +70,8 @@ def keyword_intent(message: str, price: float) -> ReplyIntent:
 
 
 class VLMClient:
+    max_tokens = 700
+
     def __init__(self) -> None:
         self._client = OpenAI(base_url=config.VLM_BASE_URL, api_key=config.VLM_API_KEY,
                               timeout=config.VLM_TIMEOUT_S, max_retries=0)
@@ -87,7 +89,7 @@ class VLMClient:
 
     def _structured(self, messages: list[dict], schema: type[T]) -> tuple[T, dict[str, int]]:
         kwargs: dict[str, Any] = {"model": config.VLM_MODEL, "messages": messages,
-                                  "temperature": 0.3, "max_tokens": 700}
+                                  "temperature": 0.3, "max_tokens": self.max_tokens}
         response_format = {"type": "json_schema", "json_schema": {
             "name": schema.__name__, "schema": schema.model_json_schema()}}
         try:

@@ -1,0 +1,59 @@
+{
+ "rows": 40000,
+ "models": [
+  {
+   "model": "XGBoost (CUDA) - used by the app",
+   "auc": 0.7494,
+   "brier_raw": 0.1525,
+   "brier": 0.1532,
+   "log_loss": 0.4727,
+   "train_s": 0.41,
+   "infer_ms": 6.64
+  },
+  {
+   "model": "XGBoost (CPU)",
+   "auc": 0.7495,
+   "brier_raw": 0.1527,
+   "brier": 0.1529,
+   "log_loss": 0.4715,
+   "train_s": 0.12,
+   "infer_ms": 0.22
+  },
+  {
+   "model": "HistGradientBoosting",
+   "auc": 0.7466,
+   "brier_raw": 0.1532,
+   "brier": 0.1537,
+   "log_loss": 0.4795,
+   "train_s": 0.17,
+   "infer_ms": 0.95
+  },
+  {
+   "model": "Random forest",
+   "auc": 0.7459,
+   "brier_raw": 0.1534,
+   "brier": 0.1537,
+   "log_loss": 0.4749,
+   "train_s": 0.52,
+   "infer_ms": 28.17
+  },
+  {
+   "model": "Logistic regression",
+   "auc": 0.752,
+   "brier_raw": 0.1516,
+   "brier": 0.1517,
+   "log_loss": 0.4704,
+   "train_s": 0.01,
+   "infer_ms": 0.2
+  },
+  {
+   "model": "Base rate (no model)",
+   "auc": 0.5,
+   "brier_raw": 0.1796,
+   "brier": 0.1796,
+   "log_loss": 0.5448,
+   "train_s": 0.0,
+   "infer_ms": 0.01
+  }
+ ]
+}

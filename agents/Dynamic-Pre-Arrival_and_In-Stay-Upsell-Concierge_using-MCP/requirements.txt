@@ -19,5 +19,7 @@ matplotlib>=3.8
 python-dotenv>=1.0
 pytest>=8
 psutil>=5.9
+# Optional: only for presentation/build_deck.py
+python-pptx>=1.0
 # Optional: only for scripts/capture_screens.py (then run: playwright install chromium)
 playwright>=1.45
