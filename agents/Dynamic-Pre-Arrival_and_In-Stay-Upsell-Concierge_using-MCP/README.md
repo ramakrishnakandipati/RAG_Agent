@@ -4,11 +4,111 @@ A resort upsell agent that runs entirely on local hardware: Qwen3-VL looks at a 
 room or amenity and writes the SMS, XGBoost scores conversion, a pure-Python guardrail decides
 whether it may be sent, and the guest's reply posts the charge to the folio.
 
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph clients[Clients]
+        UI["Streamlit UI :8501<br/>7 tabs, including Chat"]
+        SMS["SMS webhook<br/>JSON or Twilio form"]
+    end
+    API["Flask API + Swagger :5000"]
+    subgraph agent[Agent]
+        GRAPH["LangGraph<br/>6 nodes"]
+        GATES["Python controls<br/>guardrail audit, consent gate"]
+        BRIDGE["MCP bridge<br/>persistent stdio sessions"]
+    end
+    VLM["Qwen3-VL-30B-A3B<br/>OpenAI-compatible server :1234"]
+    subgraph mcp[FastMCP servers]
+        PMS["PMS<br/>rooms, perks, folio"]
+        POS["POS / Spa / Dining<br/>slots, bookings"]
+        WX["Weather and Events"]
+        ML["ML Pricing<br/>XGBoost, margin floor, signed price"]
+    end
+    DB[("SQLite<br/>hotel data, offers, folio, traces")]
+    CP[("SQLite<br/>LangGraph checkpoints")]
+
+    UI -- REST --> API
+    SMS --> API
+    API --> GRAPH
+    GRAPH --- GATES
+    GRAPH -- image and text --> VLM
+    GRAPH --> BRIDGE
+    BRIDGE --> PMS & POS & WX & ML
+    PMS & POS --> DB
+    GRAPH --> DB
+    GRAPH --> CP
 ```
-Streamlit (8501) ──REST──> Flask + Swagger (5000) ──> LangGraph (SQLite checkpoints)
-                                                      │      │
-                                     Qwen3-VL (OpenAI API)   └─ MCP stdio ─> PMS · POS/Spa/Dining
-                                                                             Weather/Events · ML Pricing
+
+The model writes the message and reads the reply. Prices come from the pricing server, and code
+decides whether a message may be sent and whether a guest may be charged.
+
+### Request flow: from trigger to folio
+
+```mermaid
+sequenceDiagram
+    actor Staff as Staff or event
+    actor Guest
+    participant API as Flask API
+    participant G as LangGraph
+    participant M as MCP servers
+    participant V as Qwen3-VL
+
+    Staff->>API: POST /triggers/pre-arrival or /in-stay
+    API->>G: start thread reservation_id:phase
+    G->>M: reservation, forecast, events, upgrades, slots
+    M-->>G: context
+    G->>M: score propensity and price the candidates
+    M-->>G: winning offer with signed price
+    G->>V: offer image and locked facts
+    V-->>G: observations and SMS text
+    G->>G: guardrail audit
+    G->>G: save offer, pause at checkpoint
+    G-->>API: offer SENT
+    API-->>Guest: MMS preview (stored, not actually sent)
+    Guest->>API: POST /webhooks/guest-reply
+    API->>G: resume the paused thread
+    G->>V: classify the reply
+    V-->>G: CONFIRM, DECLINE or INQUIRY
+    G->>G: consent gate
+    G->>M: re-check inventory, book, post charge
+    M-->>G: receipt
+    G-->>API: offer ACCEPTED
+    API-->>Guest: confirmation
+```
+
+The diagram shows the path to an accepted offer. The other outcomes are below.
+
+### Reply and consent flow
+
+```mermaid
+flowchart TD
+    R([Guest reply]) --> S{STOP keyword?}
+    S -- yes --> O([OPTED_OUT])
+    S -- no --> M["Model classifies the intent<br/>(keyword rules in fallback mode)"]
+    M -- DECLINE --> D([DECLINED, no charge])
+    M -- INQUIRY --> Q["Answer the question"]
+    M -- CONFIRM --> G{"Consent gate:<br/>is the message a plain yes?"}
+    G -- no --> A["Ask the guest to reply YES"]
+    Q --> W([stays SENT, waiting])
+    A --> W
+    G -- yes --> I{"Offer valid and<br/>inventory still open?"}
+    I -- no --> E([EXPIRED, no charge])
+    I -- yes --> C([ACCEPTED, one folio charge])
+```
+
+### Offer lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> NO_OFFER: nothing eligible
+    [*] --> BLOCKED: guardrail check failed
+    [*] --> SENT: audit passed
+    SENT --> SENT: question, or yes not explicit
+    SENT --> ACCEPTED: explicit yes
+    SENT --> DECLINED: no
+    SENT --> EXPIRED: no longer available
+    SENT --> OPTED_OUT: STOP
 ```
 
 ## Quick start
