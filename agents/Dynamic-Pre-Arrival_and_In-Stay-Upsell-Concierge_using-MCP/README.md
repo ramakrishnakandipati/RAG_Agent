@@ -1,0 +1,148 @@
+# Dynamic Pre-Arrival & In-Stay Upsell Concierge
+
+A resort upsell agent that runs entirely on local hardware: Qwen3-VL looks at a picture of the
+room or amenity and writes the SMS, XGBoost scores conversion, a pure-Python guardrail decides
+whether it may be sent, and the guest's reply posts the charge to the folio.
+
+```
+Streamlit (8501) ──REST──> Flask + Swagger (5000) ──> LangGraph (SQLite checkpoints)
+                                                      │      │
+                                     Qwen3-VL (OpenAI API)   └─ MCP stdio ─> PMS · POS/Spa/Dining
+                                                                             Weather/Events · ML Pricing
+```
+
+## Quick start
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1          # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Start a model server (below), then:
+
+```powershell
+python data/seed_generator.py         # database + preview images
+python api/app.py                     # API on :5000, Swagger at /apidocs/
+streamlit run ui/app.py               # UI on :8501 (second terminal)
+```
+
+Settings are in `config.py`; override them in `.env` (see `.env.example`).
+
+## Serving Qwen3-VL-30B-A3B-Instruct
+
+The app needs an OpenAI-compatible endpoint with image input. It looks for the model id
+`qwen3-vl-30b-a3b-instruct` (`VLM_MODEL`), so serve it under that name.
+
+**Memory:** the unquantized weights do not fit on a 24 GB card. Use a quantized build there, or a
+larger / multi-GPU machine for the original checkpoint.
+
+### LM Studio (default, tested: Windows, RTX 3090, Q4_K_M)
+
+Download `lmstudio-community/Qwen3-VL-30B-A3B-Instruct-GGUF` (including the `mmproj` file), load it,
+and start the local server on port 1234. Default `VLM_BASE_URL=http://127.0.0.1:1234/v1`.
+
+### llama.cpp
+
+```bash
+llama-server -m Qwen3-VL-30B-A3B-Instruct-Q4_K_M.gguf --mmproj mmproj-Qwen3-VL-30B-A3B-Instruct-F16.gguf \
+  --alias qwen3-vl-30b-a3b-instruct --port 8000 -c 8192 -ngl 99 --jinja
+```
+
+### vLLM (Linux or WSL2; not run on the development machine)
+
+```bash
+pip install -U vllm
+vllm serve Qwen/Qwen3-VL-30B-A3B-Instruct \
+  --served-model-name qwen3-vl-30b-a3b-instruct --port 8000 \
+  --enable-auto-tool-choice --tool-call-parser hermes \
+  --limit-mm-per-prompt '{"image": 2}' --max-model-len 8192
+```
+
+### SGLang (Linux or WSL2; not run on the development machine)
+
+SGLang names its options differently from vLLM. There is no `--enable-auto-tool-choice`; the
+tool parser alone enables tool calls, and the image limit has its own flag. Check these against
+`python -m sglang.launch_server --help` for your version.
+
+```bash
+pip install -U "sglang[all]"
+python -m sglang.launch_server --model-path Qwen/Qwen3-VL-30B-A3B-Instruct \
+  --served-model-name qwen3-vl-30b-a3b-instruct --port 8000 \
+  --tool-call-parser hermes --limit-mm-data-per-request '{"image": 2}' --context-length 8192
+```
+
+For vLLM, SGLang or llama.cpp set `VLM_BASE_URL=http://127.0.0.1:8000/v1`. The app uses JSON-schema
+output rather than tool calling, so the tool flags are not required by this project.
+
+### Without a model
+
+Turn on **Deterministic fallback mode** in the UI sidebar, send `"fallback_mode": true`, or set
+`VLM_FALLBACK=1`. The SMS is then a template, labelled as such, and replies are parsed by strict
+keywords. With fallback off and the server down, triggers return HTTP 503.
+
+## How one offer works
+
+1. **gather_mcp_context**: reservation, weather, events, upgrades and open slots.
+2. **contextual_pivot_and_ml_pricing**: rain (≥50%) moves to couples spa, chef's dinner or late
+   checkout; sun (≥78°F) moves to room upgrades and cabanas; free loyalty perks are removed; the
+   candidate with the highest `propensity × (price − cost)` wins.
+3. **qwen_vl_visual_pitch**: the offer image and locked facts go to the model.
+4. **deterministic_guardrail_audit**: price match, signed token, margin floor, 30% discount cap,
+   260 characters, call to action, image quality, one offer per phase, SMS consent. Any failure blocks.
+5. **dispatch_and_checkpoint**: saves the offer and pauses with `interrupt()`.
+6. **parse_reply_and_fulfill**: `CONFIRM` re-checks inventory and posts the charge once;
+   `DECLINE` closes; `INQUIRY` answers and keeps waiting; `STOP` opts the guest out.
+
+Checkpoint threads are `<reservation_id>:<phase>`, so the pre-arrival and in-stay offers stay
+separate and a paused offer survives an API restart.
+
+## API
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/health`, `/api/v1/reservations`, `/api/v1/reservations/<id>` |
+| POST | `/api/v1/triggers/pre-arrival`, `/api/v1/triggers/in-stay` (`"async": true` returns a job) |
+| GET | `/api/v1/jobs/<offer_id>`, `/api/v1/assets/<name>` |
+| POST | `/api/v1/webhooks/guest-reply` (JSON, or Twilio `From`/`Body`) |
+| POST | `/api/v1/ml/simulate-pricing`, `/api/v1/analytics/export` |
+| GET | `/api/v1/analytics/summary?source=all\|live\|seed` |
+
+In-stay `event_type`: `AUTO`, `ROOM_CLEAN` (with `room_number`), `RAIN_STORM`, `LATE_CHECKOUT_SURPLUS`.
+
+## Outputs
+
+| Folder | Contents |
+|---|---|
+| `outputs/plots/` | ROC, calibration, feature importance, propensity curve, margin floor (PNG) |
+| `outputs/visualizations/` | Interactive Plotly charts and the LangGraph diagram (HTML) |
+| `outputs/screens/` | UI and Swagger screenshots, one MMS preview per dispatched offer |
+| `outputs/logs/` | API, UI and MCP server logs; agent and guardrail audit trails (JSON lines) |
+
+```powershell
+python scripts/export_outputs.py              # plots and visualizations
+playwright install chromium                   # once
+python scripts/capture_screens.py --run-flow  # needs the API and UI running
+```
+
+## Tests
+
+```powershell
+pytest tests/                                 # fallback mode, temporary database
+$env:UPSELL_LIVE_VLM=1; pytest tests/         # also calls the model
+```
+
+## Demo data
+
+`RES-10001`–`RES-10026` arrive in a few days (pre-arrival); `RES-10027`–`RES-10040` are in house.
+Each reservation gets one offer per phase. `python data/seed_generator.py --force` resets everything
+(stop the API first).
+
+## Limits
+
+- All guests, history and training data are synthetic. Propensities show how the system behaves,
+  not what real guests would do, and the dashboard's seeded history is not business evidence.
+- Property images are generated illustrations, not photographs.
+- Weather and events are simulated.
+- No authentication and no Twilio signature check. The API binds to `127.0.0.1`; add both before
+  exposing it. No SMS is actually sent.

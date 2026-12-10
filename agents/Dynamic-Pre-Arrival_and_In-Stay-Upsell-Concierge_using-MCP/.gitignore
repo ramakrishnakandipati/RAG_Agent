@@ -1,0 +1,11 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+outputs/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/.pricing_secret
+data/assets/
+data/models/
