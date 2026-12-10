@@ -2,7 +2,10 @@
 .env
 __pycache__/
 .pytest_cache/
-outputs/
+outputs/*
+# UI screenshots are tracked because the README shows them
+!outputs/screens/
+outputs/screens/mms_*.png
 data/*.db
 data/*.db-wal
 data/*.db-shm

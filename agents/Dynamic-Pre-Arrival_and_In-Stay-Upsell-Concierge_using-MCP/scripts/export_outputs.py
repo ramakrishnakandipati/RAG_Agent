@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -104,6 +105,102 @@ def pricing_figure(simulation: dict[str, Any]):
     return fig
 
 
+STAGES = ["gather_mcp_context", "contextual_pivot_and_ml_pricing", "qwen_vl_visual_pitch",
+          "deterministic_guardrail_audit", "dispatch_and_checkpoint", "parse_reply_and_fulfill"]
+STAGE_LABELS = dict(zip(STAGES, ["1 MCP context", "2 Pivot + ML pricing", "3 Qwen3-VL pitch", "4 Guardrail audit",
+                                 "5 Dispatch + pause", "6 Reply + fulfil"]))
+
+
+def flow_metrics() -> dict[str, Any]:
+    """Per-stage and overall metrics of every live execution, from execution_traces."""
+    traces = config.query("SELECT offer_id, node, status, latency_ms, output_json FROM execution_traces ORDER BY id")
+    offers = {r["offer_id"]: r for r in config.query(
+        "SELECT o.offer_id, o.status, o.final_price, o.marginal_cost, f.amount FROM offer_history o "
+        "LEFT JOIN folio_ledger f ON f.offer_id=o.offer_id WHERE o.source='live'")}
+    runs: dict[str, list[dict[str, Any]]] = {}
+    for row in traces:
+        runs.setdefault(row["offer_id"], []).append(row)
+
+    stages = []
+    for node in STAGES:
+        rows = [t for t in traces if t["node"] == node]
+        times = sorted(t["latency_ms"] for t in rows)
+        stages.append({
+            "stage": STAGE_LABELS[node], "node": node, "executions": len(rows),
+            "errors": sum(t["status"] == "ERROR" for t in rows),
+            "avg_ms": round(sum(times) / len(times), 1) if times else 0.0,
+            "p95_ms": round(times[max(0, -(-95 * len(times) // 100) - 1)], 1) if times else 0.0,
+        })
+
+    outcomes: dict[str, int] = {}
+    for offer_id, rows in runs.items():
+        if offer_id in offers:
+            status = offers[offer_id]["status"]
+        elif any(t["status"] == "ERROR" for t in rows):
+            status = "ERROR"
+        elif any(t["node"] == "deterministic_guardrail_audit" for t in rows):
+            status = "BLOCKED"
+        else:
+            status = "NO_OFFER"
+        outcomes[status] = outcomes.get(status, 0) + 1
+
+    audits = [json.loads(t["output_json"]) for t in traces
+              if t["node"] == "deterministic_guardrail_audit" and t["status"] == "OK"]
+    vlm = [v for v in (json.loads(t["output_json"]).get("vlm") for t in traces
+                       if t["node"] == "qwen_vl_visual_pitch" and t["status"] == "OK") if v and v["mode"] == "live"]
+    dispatched = sum(n for s, n in outcomes.items() if s in ("SENT", "ACCEPTED", "DECLINED", "EXPIRED"))
+    revenue = sum(o["amount"] or 0 for o in offers.values())
+    margin = sum(o["amount"] - o["marginal_cost"] for o in offers.values() if o["amount"])
+    return {
+        "stages": stages, "outcomes": outcomes,
+        "overall": {
+            "runs": len(runs), "dispatched": dispatched, "accepted": outcomes.get("ACCEPTED", 0),
+            "conversion_rate": round(outcomes.get("ACCEPTED", 0) / dispatched, 4) if dispatched else 0.0,
+            "guardrail_pass_rate": round(sum(a["passed"] for a in audits) / len(audits), 4) if audits else 0.0,
+            "revenue": round(revenue, 2), "net_margin_pct": round(margin / revenue, 4) if revenue else 0.0,
+            "avg_processing_ms": round(sum(t["latency_ms"] for t in traces) / len(runs), 1) if runs else 0.0,
+            "avg_vlm_ms": round(sum(v["latency_ms"] for v in vlm) / len(vlm), 1) if vlm else 0.0,
+            "vlm_tokens": sum(v.get("prompt_tokens", 0) + v.get("completion_tokens", 0) for v in vlm),
+        },
+    }
+
+
+def flow_figures(metrics: dict[str, Any]) -> dict[str, Any]:
+    import plotly.express as px
+
+    stages, outcomes = metrics["stages"], metrics["outcomes"]
+    return {
+        "stage_latency": px.bar(
+            x=[s["avg_ms"] for s in stages], y=[s["stage"] for s in stages], orientation="h", log_x=True,
+            title="Average latency per stage (log scale)", labels={"x": "ms", "y": ""},
+        ).update_yaxes(autorange="reversed"),
+        "run_outcomes": px.bar(x=list(outcomes), y=list(outcomes.values()), title="Run outcomes",
+                               labels={"x": "Outcome", "y": "Runs"}),
+    }
+
+
+def export_flows() -> list[str]:
+    """Write flow charts (HTML) and a stage latency PNG."""
+    from matplotlib.figure import Figure
+
+    config.ensure_dirs()
+    metrics = flow_metrics()
+    paths = []
+    for name, figure in flow_figures(metrics).items():
+        path = config.VIZ_DIR / f"{name}.html"
+        figure.write_html(path, include_plotlyjs="cdn")
+        paths.append(str(path))
+    figure = Figure(figsize=(8, 4.5))
+    axis = figure.subplots()
+    labels = [s["stage"] for s in metrics["stages"]][::-1]
+    axis.barh(labels, [s["avg_ms"] for s in metrics["stages"]][::-1])
+    axis.set(xscale="symlog", xlabel="average ms (log scale)", title="Latency per stage")
+    figure.tight_layout()
+    path = config.PLOTS_DIR / "stage_latency.png"
+    figure.savefig(path, dpi=130)
+    return [*paths, str(path)]
+
+
 def export_dashboard(source: str = "all") -> list[str]:
     config.ensure_dirs()
     paths = []
@@ -164,7 +261,7 @@ def main() -> None:
     engine = ConciergeEngine()
     try:
         simulation = engine.bridge.call("ml_pricing", "simulate_pricing")["result"]
-        paths = (export_dashboard() + export_pricing(simulation)
+        paths = (export_dashboard() + export_flows() + export_pricing(simulation)
                  + export_graph_diagram(engine.graph.get_graph().draw_mermaid()))
     finally:
         engine.close()

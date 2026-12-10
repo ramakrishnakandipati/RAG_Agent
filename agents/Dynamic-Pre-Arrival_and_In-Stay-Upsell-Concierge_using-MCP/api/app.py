@@ -23,7 +23,8 @@ from agent.graph import (EVENT_TYPES, ConciergeEngine, NoPendingOffer, UnknownRe
                          pending_offer)
 from agent.vlm_client import VLMUnavailable  # noqa: E402
 from data.seed_generator import init_database  # noqa: E402
-from scripts.export_outputs import analytics_summary, export_dashboard, export_pricing  # noqa: E402
+from scripts.export_outputs import (analytics_summary, export_dashboard, export_flows,  # noqa: E402
+                                    export_pricing, flow_metrics)
 
 log = config.setup_logger("api", "api.log")
 
@@ -265,7 +266,10 @@ def create_app(engine: ConciergeEngine | None = None) -> Flask:
 
     def export():
         body = request.get_json(silent=True) or {}
-        return jsonify({"files": export_dashboard(str(body.get("source", "all")))})
+        return jsonify({"files": export_dashboard(str(body.get("source", "all"))) + export_flows()})
+
+    def flows():
+        return jsonify(flow_metrics())
 
     # ------------------------------------------------------------ routing
     example_res = {"reservation_id": "RES-10002", "weather_override": "SUNNY", "fallback_mode": False}
@@ -292,6 +296,8 @@ def create_app(engine: ConciergeEngine | None = None) -> Flask:
                   "marginal_cost": 60, "category": "cabana"})),
         ("GET", "/api/v1/analytics/summary", summary, _doc("Revenue and conversion KPIs", "analytics", params=[
             {"in": "query", "name": "source", "type": "string", "enum": ["all", "live", "seed"], "default": "all"}])),
+        ("GET", "/api/v1/analytics/flows", flows,
+         _doc("Per-stage and overall metrics of live executions", "analytics")),
         ("POST", "/api/v1/analytics/export", export,
          _doc("Write dashboard charts to outputs/visualizations", "analytics", body={"source": "all"})),
         ("GET", "/api/v1/assets/<path:name>", asset,

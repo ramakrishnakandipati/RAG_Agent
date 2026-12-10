@@ -19,6 +19,7 @@ import streamlit as st  # noqa: E402
 
 import config  # noqa: E402
 from scripts.export_outputs import dashboard_figures, pricing_figure  # noqa: E402
+from ui import flows  # noqa: E402
 
 log = config.setup_logger("ui", "ui.log")
 API = os.environ.get("UPSELL_API_URL", config.API_URL).rstrip("/")
@@ -324,8 +325,9 @@ def main() -> None:
             st.warning(f"Model server not available at {vlm['base_url']}.")
 
     names = ["1 · Concierge Simulator", "2 · In-Stay Triggers", "3 · Trace Inspector", "4 · Pricing Lab",
-             "5 · Revenue Dashboard"]
-    views = [lambda: tab_simulator(fallback), lambda: tab_in_stay(fallback), tab_trace, tab_pricing, tab_revenue]
+             "5 · Revenue Dashboard", "6 · End-to-End Flows"]
+    views = [lambda: tab_simulator(fallback), lambda: tab_in_stay(fallback), tab_trace, tab_pricing, tab_revenue,
+             lambda: flows.render(api, fallback)]
     for tab, view in zip(st.tabs(names), views):
         with tab:
             try:

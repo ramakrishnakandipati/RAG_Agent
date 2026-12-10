@@ -81,6 +81,80 @@ Turn on **Deterministic fallback mode** in the UI sidebar, send `"fallback_mode"
 `VLM_FALLBACK=1`. The SMS is then a template, labelled as such, and replies are parsed by strict
 keywords. With fallback off and the server down, triggers return HTTP 503.
 
+## End-to-end flows
+
+Tab 6 of the UI (**End-to-End Flows**) runs three flows with two examples each through the live API.
+Every stage box shows that stage's measured metrics: green ran, red stopped the flow, grey was not reached.
+
+```mermaid
+flowchart LR
+    T([Trigger]) --> A[1 MCP context] --> B[2 Pivot + ML pricing]
+    B -- no eligible offer --> N([NO_OFFER])
+    B --> C[3 Qwen3-VL pitch] --> D[4 Guardrail audit]
+    D -- any check fails --> X([BLOCKED])
+    D --> E[5 Dispatch + pause] --> F[6 Reply + fulfil]
+    F -- question --> E
+    F --> O([ACCEPTED / DECLINED / EXPIRED])
+```
+
+### Measured results
+
+One run on 2026-12-10: Qwen3-VL-30B-A3B Q4_K_M in LM Studio, RTX 3090, synthetic data. Times are
+milliseconds of processing per stage and exclude waiting for the guest. A dash means the stage did not run.
+
+| Example | Scenario | Outcome | 1 | 2 | 3 | 4 | 5 | 6 | Total |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|
+| PA-1 | Sunny, guest accepts | ACCEPTED, cabana $223 | 20 | 22 | 1,737 | 3 | 144 | 526 | 2,453 |
+| PA-2 | Rainy, question then accept | ACCEPTED, couples spa $273 | 13 | 16 | 1,626 | 3 | 170 | 956 | 2,784 |
+| IS-1 | Suite 402 released, accepts | ACCEPTED, suite upgrade $255 | 11 | 10 | 1,444 | 3 | 144 | 485 | 2,096 |
+| IS-2 | Rainstorm, declines | DECLINED, couples spa $307 | 20 | 12 | 1,517 | 3 | 164 | 460 | 2,177 |
+| GR-1 | Second pre-arrival offer | BLOCKED, frequency cap | - | - | - | <1 | - | - | <1 |
+| GR-2 | Platinum, late checkout surplus | NO_OFFER, perk already free | 11 | <1 | - | - | - | - | 11 |
+
+Overall metrics for that session (the six examples plus one offer each from tabs 1 and 2):
+
+| Metric | Value | Metric | Value |
+|---|--:|---|--:|
+| Runs | 8 | Revenue | $1,035 |
+| Offers dispatched | 6 | Net margin | 62% |
+| Accepted | 4 | Average processing per run | 1,672 ms |
+| Conversion | 67% | Average Qwen3-VL pitch | 1,527 ms |
+| Guardrail pass rate | 86% | Qwen3-VL pitch tokens | 4,533 |
+
+Conversion and revenue come from scripted replies, so they illustrate the calculation and say nothing
+about real guest behaviour. Latencies are real but vary between runs.
+
+| Stage | Executions | Errors | Average ms | p95 ms |
+|---|--:|--:|--:|--:|
+| 1 MCP context | 7 | 0 | 17.1 | 28.9 |
+| 2 Pivot + ML pricing | 7 | 0 | 13.6 | 22.7 |
+| 3 Qwen3-VL pitch | 6 | 0 | 1,527.0 | 1,737.4 |
+| 4 Guardrail audit | 7 | 0 | 2.6 | 3.3 |
+| 5 Dispatch + pause | 6 | 0 | 147.8 | 170.4 |
+| 6 Reply + fulfil | 6 | 0 | 515.8 | 668.0 |
+
+### Pre-arrival flow
+![Pre-arrival flow with two examples](outputs/screens/tab6_flow_pre_arrival.png)
+
+### In-stay flow
+![In-stay flow with two examples](outputs/screens/tab6_flow_in_stay.png)
+
+### Guardrail stops
+![Blocked and no-offer examples](outputs/screens/tab6_flow_guardrail.png)
+
+### Overall metrics
+![Overall metrics](outputs/screens/tab6_flow_overall.png)
+
+## Screenshots
+
+| | |
+|---|---|
+| **1 · Offer sent** ![](outputs/screens/tab1_offer_sent.png) | **1 · After YES, folio updated** ![](outputs/screens/tab1_after_reply.png) |
+| **2 · In-stay event** ![](outputs/screens/tab2_in_stay_offer.png) | **3 · Trace inspector** ![](outputs/screens/tab3_traces.png) |
+| **4 · Pricing lab** ![](outputs/screens/tab4_pricing_lab.png) | **5 · Revenue dashboard** ![](outputs/screens/tab5_revenue.png) |
+
+[Swagger UI](outputs/screens/swagger_apidocs.png)
+
 ## How one offer works
 
 1. **gather_mcp_context**: reservation, weather, events, upgrades and open slots.
@@ -106,7 +180,7 @@ separate and a paused offer survives an API restart.
 | GET | `/api/v1/jobs/<offer_id>`, `/api/v1/assets/<name>` |
 | POST | `/api/v1/webhooks/guest-reply` (JSON, or Twilio `From`/`Body`) |
 | POST | `/api/v1/ml/simulate-pricing`, `/api/v1/analytics/export` |
-| GET | `/api/v1/analytics/summary?source=all\|live\|seed` |
+| GET | `/api/v1/analytics/summary?source=all\|live\|seed`, `/api/v1/analytics/flows` (per-stage and overall) |
 
 In-stay `event_type`: `AUTO`, `ROOM_CLEAN` (with `room_number`), `RAIN_STORM`, `LATE_CHECKOUT_SURPLUS`.
 
@@ -114,7 +188,7 @@ In-stay `event_type`: `AUTO`, `ROOM_CLEAN` (with `room_number`), `RAIN_STORM`, `
 
 | Folder | Contents |
 |---|---|
-| `outputs/plots/` | ROC, calibration, feature importance, propensity curve, margin floor (PNG) |
+| `outputs/plots/` | ROC, calibration, feature importance, propensity curve, margin floor, stage latency (PNG) |
 | `outputs/visualizations/` | Interactive Plotly charts and the LangGraph diagram (HTML) |
 | `outputs/screens/` | UI and Swagger screenshots, one MMS preview per dispatched offer |
 | `outputs/logs/` | API, UI and MCP server logs; agent and guardrail audit trails (JSON lines) |

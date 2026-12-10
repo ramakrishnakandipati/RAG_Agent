@@ -204,6 +204,28 @@ def test_validation_and_analytics(client):
     assert summary["incremental_ancillary_revenue"] > 0 and 0 < summary["net_margin_pct"] < 1
 
 
+def test_flow_metrics(client):
+    metrics = client.get("/api/v1/analytics/flows").get_json()
+    assert [s["executions"] > 0 for s in metrics["stages"]] == [True] * 6
+    overall = metrics["overall"]
+    assert sum(metrics["outcomes"].values()) == overall["runs"]
+    assert overall["accepted"] >= 2 and 0 < overall["conversion_rate"] <= 1
+    assert overall["revenue"] > 0 and 0 < overall["guardrail_pass_rate"] < 1
+
+
+def test_example_flows_reach_their_expected_status(client):
+    from ui import flows
+
+    def api(method, path, **kwargs):
+        response = client.open(path, method=method, json=kwargs.get("json"))
+        assert response.status_code == 200, response.get_json()
+        return response.get_json()
+
+    # Runs on whichever demo guests the earlier tests have not used.
+    results = flows.run_examples(api, fallback=True)
+    assert [(r["example"].key, r["status"]) for r in results] == [(x.key, x.expected) for x in flows.EXAMPLES]
+
+
 @pytest.mark.skipif(os.environ.get("UPSELL_LIVE_VLM") != "1", reason="set UPSELL_LIVE_VLM=1 to call the model")
 def test_live_vlm(client):
     offer = client.post(PRE, json={"reservation_id": "RES-10010", "weather_override": "SUNNY",
