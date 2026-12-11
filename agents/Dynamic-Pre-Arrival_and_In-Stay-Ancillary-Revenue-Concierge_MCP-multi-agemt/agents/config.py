@@ -25,6 +25,9 @@ LLM_BASE_URL = os.getenv("OPENAI_BASE_URL", "http://localhost:1234/v1")
 LLM_MODEL = os.getenv("MODEL_NAME", "qwen3-vl-30b-a3b-instruct")
 LLM_API_KEY = os.getenv("OPENAI_API_KEY", "not-needed")
 LLM_TIMEOUT_S = float(os.getenv("LLM_TIMEOUT_S", "180"))
+# Used by the model benchmark: text-only models get no images, reasoning models need a larger budget.
+LLM_VISION = os.getenv("LLM_VISION", "1") != "0"
+LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "700"))
 API_PORT = int(os.getenv("ARC_API_PORT", "5000"))
 
 

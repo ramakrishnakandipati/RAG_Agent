@@ -284,6 +284,11 @@ flowchart LR
 
 ![Overall metrics](outputs/screenshots/12_tab7_flow_overall.png)
 
+## Presentation
+
+`presentation/` holds the slide deck (flows, scenarios, metrics, model comparison, glossary), a high-level
+[end-to-end walkthrough](presentation/END_TO_END_FLOW.md) and the model benchmark that feeds them.
+
 ## Screenshots
 
 <details><summary>Flask Swagger UI</summary>

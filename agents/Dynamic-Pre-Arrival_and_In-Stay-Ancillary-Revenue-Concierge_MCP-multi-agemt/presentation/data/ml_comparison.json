@@ -1,0 +1,146 @@
+[
+  {
+    "target": "ocean_suite_upgrade",
+    "model": "XGBoost GPU",
+    "roc_auc": 0.707,
+    "log_loss": 0.55,
+    "brier": 0.184,
+    "train_s": 0.3,
+    "positive_rate": 0.324
+  },
+  {
+    "target": "ocean_suite_upgrade",
+    "model": "XGBoost CPU",
+    "roc_auc": 0.707,
+    "log_loss": 0.55,
+    "brier": 0.184,
+    "train_s": 0.06,
+    "positive_rate": 0.324
+  },
+  {
+    "target": "ocean_suite_upgrade",
+    "model": "Logistic regression",
+    "roc_auc": 0.696,
+    "log_loss": 0.558,
+    "brier": 0.187,
+    "train_s": 0.01,
+    "positive_rate": 0.324
+  },
+  {
+    "target": "ocean_suite_upgrade",
+    "model": "Base rate",
+    "roc_auc": 0.5,
+    "log_loss": 0.606,
+    "brier": 0.207,
+    "train_s": 0.0,
+    "positive_rate": 0.324
+  },
+  {
+    "target": "couples_spa_package",
+    "model": "XGBoost GPU",
+    "roc_auc": 0.734,
+    "log_loss": 0.566,
+    "brier": 0.191,
+    "train_s": 0.19,
+    "positive_rate": 0.356
+  },
+  {
+    "target": "couples_spa_package",
+    "model": "XGBoost CPU",
+    "roc_auc": 0.735,
+    "log_loss": 0.565,
+    "brier": 0.191,
+    "train_s": 0.06,
+    "positive_rate": 0.356
+  },
+  {
+    "target": "couples_spa_package",
+    "model": "Logistic regression",
+    "roc_auc": 0.708,
+    "log_loss": 0.583,
+    "brier": 0.199,
+    "train_s": 0.01,
+    "positive_rate": 0.356
+  },
+  {
+    "target": "couples_spa_package",
+    "model": "Base rate",
+    "roc_auc": 0.5,
+    "log_loss": 0.644,
+    "brier": 0.226,
+    "train_s": 0.0,
+    "positive_rate": 0.356
+  },
+  {
+    "target": "chef_tasting_dinner",
+    "model": "XGBoost GPU",
+    "roc_auc": 0.72,
+    "log_loss": 0.597,
+    "brier": 0.204,
+    "train_s": 0.21,
+    "positive_rate": 0.391
+  },
+  {
+    "target": "chef_tasting_dinner",
+    "model": "XGBoost CPU",
+    "roc_auc": 0.716,
+    "log_loss": 0.599,
+    "brier": 0.205,
+    "train_s": 0.06,
+    "positive_rate": 0.391
+  },
+  {
+    "target": "chef_tasting_dinner",
+    "model": "Logistic regression",
+    "roc_auc": 0.709,
+    "log_loss": 0.61,
+    "brier": 0.21,
+    "train_s": 0.01,
+    "positive_rate": 0.391
+  },
+  {
+    "target": "chef_tasting_dinner",
+    "model": "Base rate",
+    "roc_auc": 0.5,
+    "log_loss": 0.674,
+    "brier": 0.241,
+    "train_s": 0.0,
+    "positive_rate": 0.391
+  },
+  {
+    "target": "late_checkout_4pm",
+    "model": "XGBoost GPU",
+    "roc_auc": 0.708,
+    "log_loss": 0.62,
+    "brier": 0.214,
+    "train_s": 0.2,
+    "positive_rate": 0.46
+  },
+  {
+    "target": "late_checkout_4pm",
+    "model": "XGBoost CPU",
+    "roc_auc": 0.706,
+    "log_loss": 0.621,
+    "brier": 0.215,
+    "train_s": 0.08,
+    "positive_rate": 0.46
+  },
+  {
+    "target": "late_checkout_4pm",
+    "model": "Logistic regression",
+    "roc_auc": 0.695,
+    "log_loss": 0.635,
+    "brier": 0.221,
+    "train_s": 0.01,
+    "positive_rate": 0.46
+  },
+  {
+    "target": "late_checkout_4pm",
+    "model": "Base rate",
+    "roc_auc": 0.5,
+    "log_loss": 0.69,
+    "brier": 0.249,
+    "train_s": 0.0,
+    "positive_rate": 0.46
+  }
+]

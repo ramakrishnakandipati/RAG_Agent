@@ -6,3 +6,6 @@ ml/models/
 data/*.csv
 data/*.json
 outputs/logs/*.out
+presentation/assets/
+presentation/data/*.log
+~$*

@@ -23,6 +23,7 @@ log = config.get_logger("llm")
 T = TypeVar("T", bound=BaseModel)
 _health_cache: tuple[float, dict[str, Any]] | None = None
 calls: list[dict[str, Any]] = []   # one entry per successful model call
+failures: list[str] = []            # schema name per failed attempt
 
 
 def _client(timeout: float) -> OpenAI:
@@ -66,16 +67,16 @@ def _extract_json(text: str) -> dict[str, Any]:
 
 
 def structured(schema: type[T], system: str, user: str, images: Optional[list[Path]] = None,
-               max_tokens: int = 700) -> tuple[Optional[T], dict[str, Any]]:
+               max_tokens: int = 0) -> tuple[Optional[T], dict[str, Any]]:
     """Return (parsed object or None, metadata). None tells the caller to use its rule-based path."""
     meta: dict[str, Any] = {"engine": "fallback", "latency_ms": 0.0}
     if not health().get("online"):
         return None, meta
     content: list[dict[str, Any]] = [{"type": "image_url", "image_url": {"url": encode_image(p)}}
-                                     for p in (images or []) if Path(p).exists()]
+                                     for p in (images or []) if config.LLM_VISION and Path(p).exists()]
     content.append({"type": "text", "text": user})
     kwargs: dict[str, Any] = {
-        "model": config.LLM_MODEL, "temperature": 0.2, "max_tokens": max_tokens,
+        "model": config.LLM_MODEL, "temperature": 0.2, "max_tokens": max_tokens or config.LLM_MAX_TOKENS,
         "messages": [{"role": "system", "content": system + " Reply with one JSON object only."},
                      {"role": "user", "content": content}]}
     response_format = {"type": "json_schema",
@@ -97,5 +98,6 @@ def structured(schema: type[T], system: str, user: str, images: Optional[list[Pa
                           "completion_tokens": usage.completion_tokens if usage else 0})
             return parsed, meta
         except Exception as exc:  # model trouble must never break a guest flow
+            failures.append(schema.__name__)
             log.warning("%s attempt %d failed: %s", schema.__name__, attempt, exc)
     return None, meta
